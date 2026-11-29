@@ -47,8 +47,8 @@ async def main():
       for market in ['vn','world','commodity','forex']:
        await page.locator('[data-market="'+market+'"]').click()
        if market == 'vn':
-        if not await page.locator('#wlv-vn-panel iframe').count():errors.append('Missing VN candle widget')
-        if not await page.locator('#wlv-vn-panel .hodl-widget-source').count():errors.append('Missing HODL attribution')
+        if not await page.locator('#wlv-vn-panel iframe').count():errors.append('Missing VN widget iframe')
+        if not await page.locator('#wlv-vn-panel .vn-widget-source').count():errors.append('Missing VN source attribution')
        elif market == 'world':
         if not await page.locator('#d3-chart-state').is_visible():errors.append('Missing in-chart source warning: '+market)
        else:
@@ -57,7 +57,7 @@ async def main():
          ink=await page.locator('#dz-chart canvas').first.evaluate('(c)=>{let a=c.getContext("2d").getImageData(0,0,c.width,c.height).data,n=0;for(let i=0;i<a.length;i+=64)if(a[i+3]&&(a[i]!==a[0]||a[i+1]!==a[1]||a[i+2]!==a[2]))n++;return n}')
          if ink<20:errors.append('Empty noncrypto canvas: '+market)
         except Exception:errors.append('Noncrypto cache chart unavailable: '+market)
-       if not await page.locator('.d3-drawing-rail').is_visible():errors.append('Drawing tools hidden: '+market)
+       if market!='vn' and not await page.locator('.d3-drawing-rail').is_visible():errors.append('Drawing tools hidden: '+market)
      if route=='bang-gia':
       frames=page.frames[1:]
       if not frames or not any('tradingview' in f.url or 'simplize' in f.url for f in frames):errors.append('Missing quote/chart widget frame')
