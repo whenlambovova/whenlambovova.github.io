@@ -25,7 +25,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_URL: http://127.0.0.1:8080
-        run: python 6-site-health.py
+        run: python 4-vn-site-health29.py
       - name: Check live site on desktop and mobile
         if: github.event_name != 'pull_request'
-        run: python 6-site-health.py
+        run: python 4-vn-site-health29.py
