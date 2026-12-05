@@ -19,7 +19,7 @@ canvas{width:100%;height:340px;background:#101013;border-radius:8px;display:bloc
 <div class="warn">Trang xem thử riêng, chưa gắn vào menu, chưa công khai cho khách. Nội dung chỉ để học tập, không phải khuyến nghị. Giá lấy từ nguồn không chính thức (VNDirect dchart-api), có thể trễ, bị đổi hoặc bị chặn bất cứ lúc nào. Đây là nến ngày, không phải giá hiện tại từng giây. Giao dịch demo không được dùng như giá khớp thật.</div>
 <div class="card"><div id="cov" class="mut"></div></div>
 <h2>1. Tìm mã</h2>
-<div class="card"><div class="row"><input id="q" placeholder="Gõ mã, ví dụ FPT, VNINDEX, SHS" style="flex:1;min-width:200px"><select id="fx"><option value="">Tất cả sàn</option><option>H</option><option>N</option><option>U</option></select><select id="ty"><option value="0">Cổ phiếu</option><option value="1">Chỉ số</option></select></div><div id="res"></div></div>
+<div class="card"><div class="row"><select id="mk"><option value="VN">Việt Nam</option><option value="US">Mỹ (cache)</option></select><input id="q" placeholder="Gõ mã, ví dụ FPT, VNINDEX, SHS" style="flex:1;min-width:200px"><select id="fx"><option value="">Tất cả sàn</option><option>H</option><option>N</option><option>U</option></select><select id="ty"><option value="0">Cổ phiếu</option><option value="1">Chỉ số</option></select></div><div id="res"></div></div>
 <div class="card" id="chartCard" style="display:none"><div class="row" style="justify-content:space-between"><b id="ct" style="font-size:18px"></b><span id="st"></span></div><div class="mut" id="meta"></div><canvas id="cv" width="940" height="340"></canvas><div class="mut" id="ohlc" style="margin-top:6px"></div></div>
 <h2>2. Thích và bình luận (bản thử)</h2>
 <div class="warn">BẢN THỬ: đăng nhập giả lập, dữ liệu chỉ lưu trên trình duyệt này. Bản thật sẽ cần đăng nhập thật, nút báo cáo gửi cho quản trị, quản trị xóa được bình luận. Bình luận tài chính của khách là trách nhiệm của chủ site, nên cần quy tắc nội dung và duyệt.</div>
@@ -32,12 +32,16 @@ const $=id=>document.getElementById(id);
 $('cov').innerHTML='<b>'+NST.toLocaleString('vi-VN')+' cổ phiếu đã liệt kê</b> (HOSE, HNX, UPCoM), trong đó <b>'+NOK.toLocaleString('vi-VN')+' mã đã kiểm nến trực tiếp</b> lúc '+PROBED+' ICT. Chỉ số: '+NIX+' đã liệt kê, '+NIXOK+' có nến trực tiếp, '+(NIX-NIXOK)+' không có dữ liệu. Chưa kiểm nến trong phiên (intraday) cho toàn bộ mã.';
 function list(){const q=$('q').value.trim().toUpperCase(),fx=$('fx').value,ty=+$('ty').value;let r=D.filter(x=>x[2]===ty&&(!fx||x[1]===fx)&&(!q||x[0].includes(q)||x[3].toUpperCase().includes(q))).slice(0,60);
 $('res').innerHTML=r.map(x=>'<div data-s="'+x[0]+'"><span class="ex">'+EXN[x[1]]+'</span><b>'+x[0]+'</b><span class="mut">'+x[3].replace(/</g,'&lt;')+(x[4]?'':' (không có nến)')+'</span></div>').join('')||'<div class="mut">Không thấy mã</div>'}
-['q','fx','ty'].forEach(i=>$(i).addEventListener('input',list));list();
-$('res').addEventListener('click',e=>{const d=e.target.closest('[data-s]');if(d)load(d.dataset.s)});
+let US=null,USC=null;
+async function loadUS(){if(US)return;try{US=await (await fetch('data/us-list.json?v='+Math.floor(Date.now()/600000))).json();const c=await (await fetch('data/us-candles.json?v='+Math.floor(Date.now()/600000))).json();USC=c;const a=new Date(US.generated_at*1000).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});$('cov').innerHTML+='<br><b>Mỹ:</b> '+US.listed.toLocaleString('vi-VN')+' cổ phiếu đã liệt kê (Nasdaq, NYSE, AMEX), <b>'+US.ok+' mã lớn nhất theo vốn hóa đã kiểm nến</b> (cache máy chủ, cập nhật lúc '+a+' ICT, tự làm mới định kỳ). Các mã còn lại chưa có nến. Nguồn không chính thức: Nasdaq (danh sách) và Yahoo Finance (nến).'}catch(e){US={stocks:[],listed:0,ok:0,generated_at:0};USC={bars:{}}}}
+function listUS(){const q=$('q').value.trim().toUpperCase();let r=US.stocks.filter(x=>!q||x[0].includes(q)||x[1].toUpperCase().includes(q)).slice(0,60);$('res').innerHTML=r.map(x=>'<div data-s="'+x[0]+'" data-m="US"><span class="ex">US</span><b>'+x[0]+'</b><span class="mut">'+x[1].replace(/</g,'&lt;')+(USC.bars[x[0]]?'':' (chưa có nến)')+'</span></div>').join('')||'<div class="mut">Không thấy mã</div>'}
+async function listAny(){if($('mk').value==='US'){$('fx').style.display=$('ty').style.display='none';await loadUS();listUS()}else{$('fx').style.display=$('ty').style.display='';list()}}
+['q','fx','ty','mk'].forEach(i=>$(i).addEventListener('input',listAny));list();
+$('res').addEventListener('click',e=>{const d=e.target.closest('[data-s]');if(d)load(d.dataset.s,d.dataset.m)});
 const f2=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const dstr=t=>new Date(t*1000).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
-async function load(sym){
- $('chartCard').style.display='block';$('ct').textContent=sym;$('st').innerHTML='';$('meta').textContent='Đang tải...';$('ohlc').textContent='';
+async function load(sym,mkt){if(mkt==='US')return loadUSsym(sym);
+ $('chartCard').style.display='block';$('ct').textContent=sym;$('st').innerHTML='';$('meta').textContent='Đang tải...';
  const now=Math.floor(Date.now()/1000),key='wlv_vn_'+sym;let j=null,fromCache=false,fetchedAt=Date.now();
  try{const r=await fetch('https://dchart-api.vndirect.com.vn/dchart/history?symbol='+sym+'&resolution=D&from='+(now-86400*200)+'&to='+now);j=await r.json();if(j.s!=='ok'||!j.t||!j.t.length)j=null;else try{localStorage.setItem(key,JSON.stringify({at:Date.now(),j}))}catch(e){}}catch(e){j=null}
  if(!j){try{const c=JSON.parse(localStorage.getItem(key));if(c){j=c.j;fromCache=true;fetchedAt=c.at}}catch(e){}}
@@ -47,6 +51,10 @@ async function load(sym){
  $('st').innerHTML=tag;$('meta').textContent='Nến ngày, nến cuối: '+dstr(last)+' | thời điểm lấy: '+hhmm+' ICT | nguồn: VNDirect dchart-api (không chính thức)'+(fromCache?' | ĐANG DÙNG CACHE':'');
  draw(j);
 }
+function loadUSsym(sym){$('chartCard').style.display='block';$('ct').textContent=sym+' (Mỹ)';const b=USC.bars[sym];if(!b){$('st').innerHTML='<span class="tag none">Không có dữ liệu</span>';$('meta').textContent='Mã này chưa nằm trong cache nến (chỉ cache mã lớn nhất). Không vẽ biểu đồ.';$('ohlc').textContent='';$('cv').getContext('2d').clearRect(0,0,940,340);return}
+ const now=Date.now()/1000,age=(now-USC.generated_at)/3600,last=b.t[b.t.length-1],ad=(now-last)/86400,g=new Date(USC.generated_at*1000).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+ $('st').innerHTML=(age>6||ad>5)?'<span class="tag old">Cũ: cache '+Math.floor(age)+' giờ trước, nến cuối '+dstr(last)+'</span>':'<span class="tag live">Cache mới</span>';
+ $('meta').textContent='Nến ngày (giờ Mỹ), nến cuối: '+dstr(last)+' | cache máy chủ tạo lúc: '+g+' ICT | nguồn: Yahoo Finance (không chính thức) | đây là cache, không phải giá hiện tại';b.us=1;draw(b)}
 function draw(j){const cv=$('cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,N=Math.min(j.t.length,90),o=j.t.length-N;
  const hi=Math.max(...j.h.slice(o)),lo=Math.min(...j.l.slice(o)),pad=(hi-lo)*.06||1,top=hi+pad,bot=lo-pad,pl=8,pr=62,pt=8,pb=22;
  const y=v=>pt+(top-v)/(top-bot)*(H-pt-pb),bw=(W-pl-pr)/N;
@@ -54,7 +62,7 @@ function draw(j){const cv=$('cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,N
  for(let i=0;i<=4;i++){const v=bot+(top-bot)*i/4;c.strokeStyle='#26262a';c.beginPath();c.moveTo(pl,y(v));c.lineTo(W-pr,y(v));c.stroke();c.fillStyle='#9a958a';c.fillText(f2(v),W-pr+4,y(v)+4)}
  for(let i=0;i<N;i++){const k=o+i,up=j.c[k]>=j.o[k],col=up?'#26a69a':'#ef5350',x=pl+i*bw+bw/2;c.strokeStyle=col;c.fillStyle=col;c.beginPath();c.moveTo(x,y(j.h[k]));c.lineTo(x,y(j.l[k]));c.stroke();const a=y(Math.max(j.o[k],j.c[k])),b=y(Math.min(j.o[k],j.c[k]));c.fillRect(x-bw*.35,a,bw*.7,Math.max(1,b-a))}
  c.fillStyle='#9a958a';[0,Math.floor(N/2),N-1].forEach(i=>c.fillText(dstr(j.t[o+i]),pl+i*bw,H-6));
- const k=j.t.length-1;$('ohlc').textContent='Nến cuối '+dstr(j.t[k])+': mở '+f2(j.o[k])+', cao '+f2(j.h[k])+', thấp '+f2(j.l[k])+', đóng '+f2(j.c[k])+', khối lượng '+(j.v?j.v[k].toLocaleString('vi-VN'):'n/a')+'. Đơn vị giá theo nguồn (cổ phiếu thường tính nghìn đồng).'}
+ const k=j.t.length-1;$('ohlc').textContent='Nến cuối '+dstr(j.t[k])+': mở '+f2(j.o[k])+', cao '+f2(j.h[k])+', thấp '+f2(j.l[k])+', đóng '+f2(j.c[k])+', khối lượng '+(j.v?j.v[k].toLocaleString('vi-VN'):'n/a')+'. '+(j.us?' Giá USD.':' Đơn vị giá theo nguồn (cổ phiếu thường tính nghìn đồng).')}
 /* like/comment prototype */
 const PK='wlv_proto_social';let S=JSON.parse(localStorage.getItem(PK)||'null')||{user:null,likes:0,liked:false,c:[{id:1,u:'Khách mẫu',t:'Bài này đọc dễ hiểu, cảm ơn.',at:Date.now()-3600e3,rep:0}]};
 const save=()=>localStorage.setItem(PK,JSON.stringify(S));const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));let admin=false;
