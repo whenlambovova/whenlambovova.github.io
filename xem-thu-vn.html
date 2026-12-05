@@ -37,7 +37,7 @@ $('res').addEventListener('click',e=>{const d=e.target.closest('[data-s]');if(d)
 const f2=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const dstr=t=>new Date(t*1000).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
 async function load(sym){
- $('chartCard').style.display='block';$('ct').textContent=sym;$('st').innerHTML='';$('meta').textContent='Đang tải...';
+ $('chartCard').style.display='block';$('ct').textContent=sym;$('st').innerHTML='';$('meta').textContent='Đang tải...';$('ohlc').textContent='';
  const now=Math.floor(Date.now()/1000),key='wlv_vn_'+sym;let j=null,fromCache=false,fetchedAt=Date.now();
  try{const r=await fetch('https://dchart-api.vndirect.com.vn/dchart/history?symbol='+sym+'&resolution=D&from='+(now-86400*200)+'&to='+now);j=await r.json();if(j.s!=='ok'||!j.t||!j.t.length)j=null;else try{localStorage.setItem(key,JSON.stringify({at:Date.now(),j}))}catch(e){}}catch(e){j=null}
  if(!j){try{const c=JSON.parse(localStorage.getItem(key));if(c){j=c.j;fromCache=true;fetchedAt=c.at}}catch(e){}}
