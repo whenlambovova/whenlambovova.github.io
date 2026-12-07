@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bản thử tương tác bài báo | When Lambo Vova</title>
+<style>
+:root{--bg:#0f0f11;--card:#17171a;--line:#2a2a2f;--tx:#ecebe6;--mut:#9a988f;--gold:#d9b966;--red:#e5534b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+.note{background:#2a2412;border:1px solid #5a4a1a;color:#e8d9a0;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:24px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font:700 30px/1.25 Georgia,serif;margin:8px 0 12px}.sapo{color:#c9c7bd;font-style:italic}
+.meta{color:var(--mut);font-size:13px;margin:10px 0 22px}
+.react{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:26px 0}
+.rb{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 16px;font-size:16px;cursor:pointer}
+.rb:hover{border-color:var(--gold)}.rb.on{border-color:var(--gold);background:#2a2412}.rb b{font-size:15px;color:var(--gold)}
+h2{font:700 20px Georgia,serif;margin:0 0 14px}
+.auth{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.gbtn{background:#fff;color:#202124;border:0;border-radius:24px;padding:10px 18px;font:600 15px Arial;cursor:pointer}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
+textarea{width:100%;min-height:90px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px/1.5 Arial;resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mut);font-size:13px}
+.send{background:var(--gold);color:#1a1608;border:0;border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
+.cm{border-top:1px solid var(--line);padding:14px 0}.cm .h{display:flex;gap:10px;align-items:baseline;font-size:14px}.cm .h b{color:var(--tx)}.cm .h span{color:var(--mut);font-size:12px}
+.cm p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word;font-size:16px}.del{margin-left:auto}
+.msg{color:#e8c070;font-size:14px;min-height:20px;margin:8px 0}.empty{color:var(--mut);font-size:15px;padding:14px 0}
+</style></head><body><div class="wrap">
+<div class="note">Đây là bản thử, chưa có trên trang chính. Trang này không có link công khai. Đăng nhập bằng Google để thả cảm xúc và bình luận. Dữ liệu thử lưu ở bài mẫu "demo-xem-thu".</div>
+<div class="kicker">Nhận định tự viết</div>
+<h1>Bitcoin quá bán kỷ lục, bật 7% trong một ngày. Nỗi sợ lên đỉnh, nhưng đó có phải là đáy?</h1>
+<div class="sapo">Ngày 5/12, Bitcoin chạm khoảng 40.900 USD và chỉ báo RSI xuống mức thấp nhất từng ghi nhận. Hôm sau giá bật 7%, nhưng các nhà phân tích vẫn nói giao dịch sẽ giằng co.</div>
+<div class="meta">When Lambo Vova · bài mẫu để thử tương tác</div>
+<div class="react" id="react"></div>
+<h2>Bình luận <span id="cc" style="color:var(--mut);font-size:15px"></span></h2>
+<div class="auth" id="auth"></div>
+<div id="form" style="display:none"><textarea id="txt" maxlength="1000" placeholder="Viết bình luận của bạn..."></textarea>
+<div class="row"><span id="cnt">0/1000</span><button class="send" id="send">Gửi</button></div></div>
+<div class="msg" id="msg"></div>
+<div id="list"></div>
+</div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,deleteDoc,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+const app=initializeApp({"apiKey":"AIzaSyAurSe_S3ldxuW3mOGb0ZN0WF38n1RMUhk","authDomain":"when-lambo-vova.firebaseapp.com","projectId":"when-lambo-vova","storageBucket":"when-lambo-vova.firebasestorage.app","messagingSenderId":"783393372866","appId":"1:783393372866:web:9aeddc6f48b772470c195b"});
+const auth=getAuth(app);auth.languageCode='vi';const db=getFirestore(app);
+const AID=new URLSearchParams(location.search).get('bai')||'demo-xem-thu';
+const TYPES=[['like','👍','Hữu ích'],['love','❤️','Yêu thích'],['wow','😮','Bất ngờ'],['sad','😢','Buồn']];
+const $=id=>document.getElementById(id);let me=null,reacts=[],cms=[];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(t){$('msg').textContent=t}
+function drawAuth(){const a=$('auth');if(!me){a.innerHTML='<button class="gbtn" id="in">Đăng nhập với Google</button><span>để thả cảm xúc và bình luận</span>';$('in').onclick=login;$('form').style.display='none'}else{a.innerHTML='<span>Đang dùng: <b style="color:var(--tx)">'+esc(me.displayName||'Bạn')+'</b></span><button class="link" id="out">Đăng xuất</button>';$('out').onclick=()=>signOut(auth);$('form').style.display='block'}}
+async function login(){say('');try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){say('Chưa đăng nhập được. Hãy thử lại.')}}
+function drawReact(){const mine=me&&reacts.find(r=>r.id===me.uid);$('react').innerHTML=TYPES.map(([k,e,l])=>{const n=reacts.filter(r=>r.type===k).length;return '<button class="rb'+(mine&&mine.type===k?' on':'')+'" data-k="'+k+'" title="'+l+'"><span>'+e+'</span><span>'+l+'</span><b>'+n+'</b></button>'}).join('');
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>react(b.dataset.k))}
+async function react(k){if(!me){say('Đăng nhập với Google để thả cảm xúc.');return}const ref=doc(db,'articles',AID,'reactions',me.uid);const mine=reacts.find(r=>r.id===me.uid);try{if(mine&&mine.type===k)await deleteDoc(ref);else await setDoc(ref,{type:k,updatedAt:serverTimestamp()});say('')}catch(e){say('Chưa lưu được cảm xúc. Thử lại sau.')}}
+function ago(d){if(!d)return 'vừa xong';const s=Math.floor((Date.now()-d.getTime())/1000);if(s<60)return 'vừa xong';if(s<3600)return Math.floor(s/60)+' phút trước';if(s<86400)return Math.floor(s/3600)+' giờ trước';return d.toLocaleDateString('vi-VN')}
+function drawCm(){$('cc').textContent='('+cms.length+')';$('list').innerHTML=cms.length?cms.map(c=>'<div class="cm"><div class="h"><b>'+esc(c.name)+'</b><span>'+ago(c.createdAt&&c.createdAt.toDate())+'</span>'+(me&&me.uid===c.uid?'<button class="link del" data-id="'+c.id+'">Xóa</button>':'')+'</div><p>'+esc(c.text)+'</p></div>').join(''):'<div class="empty">Chưa có bình luận nào. Hãy là người đầu tiên.</div>';
+document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{try{await deleteDoc(doc(db,'articles',AID,'comments',b.dataset.id))}catch(e){say('Chưa xóa được.')}})}
+$('txt').oninput=()=>{$('cnt').textContent=$('txt').value.length+'/1000'};
+let last=0;$('send').onclick=async()=>{const t=$('txt').value.trim();if(!me||!t)return;if(Date.now()-last<8000){say('Bạn bình luận hơi nhanh. Đợi vài giây rồi gửi tiếp.');return}$('send').disabled=true;try{await addDoc(collection(db,'articles',AID,'comments'),{uid:me.uid,name:me.displayName||'Bạn',text:t,createdAt:serverTimestamp()});$('txt').value='';$('cnt').textContent='0/1000';last=Date.now();say('')}catch(e){say('Chưa gửi được bình luận. Thử lại sau.')}$('send').disabled=false};
+onAuthStateChanged(auth,u=>{me=u;drawAuth();drawReact();drawCm()});
+onSnapshot(collection(db,'articles',AID,'reactions'),s=>{reacts=s.docs.map(d=>({id:d.id,...d.data()}));drawReact()},()=>say('Chưa tải được cảm xúc.'));
+onSnapshot(query(collection(db,'articles',AID,'comments'),orderBy('createdAt','desc'),limit(100)),s=>{cms=s.docs.map(d=>({id:d.id,...d.data()}));drawCm()},()=>say('Chưa tải được bình luận.'));
+drawAuth();drawReact();drawCm();
+</script></body></html>
