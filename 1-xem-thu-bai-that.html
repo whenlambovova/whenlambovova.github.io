@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bản xem thử tương tác trên bài báo thật | When Lambo Vova</title>
+<style>
+:root{--bg:#0f0f11;--card:#17171a;--line:#2a2a2f;--tx:#ecebe6;--mut:#9a988f;--gold:#d9b966;--red:#e5534b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+.note{background:#2a2412;border:1px solid #5a4a1a;color:#e8d9a0;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:24px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font:700 30px/1.25 Georgia,serif;margin:8px 0 12px}.sapo{color:#c9c7bd;font-style:italic}
+.meta{color:var(--mut);font-size:13px;margin:10px 0 22px}
+.react{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:26px 0}
+.rb{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 16px;font-size:16px;cursor:pointer}
+.rb:hover{border-color:var(--gold)}.rb.on{border-color:var(--gold);background:#2a2412}.rb b{font-size:15px;color:var(--gold)}
+h2{font:700 20px Georgia,serif;margin:0 0 14px}
+.auth{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.gbtn{background:#fff;color:#202124;border:0;border-radius:24px;padding:10px 18px;font:600 15px Arial;cursor:pointer}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
+textarea{width:100%;min-height:90px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px/1.5 Arial;resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mut);font-size:13px}
+.send{background:var(--gold);color:#1a1608;border:0;border-radius:8px;padding:9px 20px;font-weight:700;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
+.cm{border-top:1px solid var(--line);padding:14px 0}.cm .h{display:flex;gap:10px;align-items:baseline;font-size:14px}.cm .h b{color:var(--tx)}.cm .h span{color:var(--mut);font-size:12px}
+.cm p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word;font-size:16px}.del{margin-left:auto}
+.rep{margin-left:0;font-size:13px}.rp{margin-left:22px;padding-left:14px;border-left:2px solid var(--line)}.rp .cm{border-top:0;padding:10px 0 4px}.cm.gone p{color:var(--mut);font-style:italic}.rbox{margin:8px 0 4px}.rbox textarea{min-height:64px;font-size:15px}.rbox .row{margin-top:6px}.ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 14px;cursor:pointer;margin-right:8px}.rwrap{position:relative;display:inline-block}.rmain{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 18px;font-size:16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}.rmain:hover{border-color:var(--gold)}.rmain.on{font-weight:700}
+.rmain.sm{background:none;border:0;padding:0;font-size:13px;color:var(--mut);border-radius:0}.rmain.sm.on{color:var(--gold)}
+.tray{display:none;position:absolute;bottom:calc(100% + 6px);left:0;background:#222226;border:1px solid var(--line);border-radius:999px;padding:6px 10px;gap:4px;z-index:20;box-shadow:0 6px 24px #000a;white-space:nowrap}.tray.open{display:flex}
+.ropt{background:none;border:0;font-size:30px;line-height:1;padding:2px 3px;cursor:pointer;transition:transform .12s;position:relative}.ropt:hover,.ropt.hot{transform:scale(1.35) translateY(-6px)}
+.ropt .tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font:600 11px Arial;padding:2px 8px;border-radius:10px;margin-bottom:2px}.ropt:hover .tip,.ropt.hot .tip{display:block}
+.sum{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;margin:0 0 4px;flex-wrap:wrap}.sum .ic{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:13px}
+.rowc{display:flex;gap:16px;align-items:center;margin-top:6px;font-size:13px}.rowc .sum{margin:0}
+.more{background:none;border:0;color:var(--mut);font-size:13px;cursor:pointer;padding:6px 0;font-weight:600}.more:hover{color:var(--gold)}
+.msg{color:#e8c070;font-size:14px;min-height:20px;margin:8px 0}.empty{color:var(--mut);font-size:15px;padding:14px 0}
+figure{margin:20px 0}figure img{width:100%;border-radius:12px;display:block}figcaption{color:var(--mut);font-size:13px;text-align:center;margin-top:8px}.art p{margin:14px 0}.art a{color:var(--gold);word-break:break-word}.art .source{border-top:1px solid var(--line);margin-top:24px;padding-top:8px;font-size:14px;color:var(--mut)}.art .source h3{font:700 16px Georgia,serif;color:var(--tx);margin:0 0 8px}.art .source a{color:var(--gold)}
+</style></head><body><div class="wrap">
+<div class="note">Đây là bản xem thử, trang không có link công khai. Bài báo bên dưới là bài thật đã đăng ngày 8/12. Cụm thả cảm xúc và bình luận ở cuối bài là bản chạy thử, chưa gắn vào bài trên trang chính. Đăng nhập bằng Google để thử. Dữ liệu thử lưu riêng theo bài này.</div>
+<div class="kicker">Nhận định</div>
+<h1>VN-Index rơi gần 13 điểm rồi bật lại gần hết. Nhưng tiền khớp lệnh chỉ hơn 8 nghìn tỷ, tiền thật đã quay lại chưa?</h1>
+<div class="sapo">Phiên 7/12, VN-Index có lúc mất gần 13 điểm rồi đóng cửa chỉ giảm 1,75 điểm, ở 1.657,80. Nhưng trong gần 14,1 nghìn tỷ đồng thanh khoản, hơn 6 nghìn tỷ là giao dịch thỏa thuận.</div>
+<div class="meta">When Lambo Vova · 8/12/2026 · Bản xem thử tương tác</div>
+<figure><img src="3-wlv40-vn-nen-rau.jpg" alt="Minh họa một cây nến khổng lồ phát sáng có bóng dưới rất dài cắm xuống mặt đường ướt trong màn sương, thân nến hồi về gần đỉnh giữa các tòa nhà chọc trời mờ trong sương đêm"><figcaption>Hình ảnh minh họa</figcaption></figure>
+<div class="art"><p>Có những phiên nhìn con số cuối cùng thì chẳng có gì, nhưng nhìn quá trình thì tim đập khá nhanh.</p><p>Theo Vietnam News (BIZHUB), phiên thứ Hai 7/12, VN-Index có lúc giảm gần 13 điểm rồi hồi lại và đóng cửa ở mức cao nhất ngày: giảm 1,75 điểm còn 1.657,80 điểm. Tuổi Trẻ (bài của Nguyên Nguyên, 8/12) ghi mức giảm là 0,11%. Độ rộng thị trường nghiêng về phía giảm, với 186 mã giảm so với 133 mã tăng. VN30 tăng nhẹ 0,32 điểm lên 1.767,29 điểm, trong đó 11 mã tăng và 16 mã giảm. Vinhomes (VHM) giảm 3,82% và là mã kéo chỉ số xuống nhiều nhất. Masan Consumer (MCH) đảo chiều trong phiên ATC để đóng cửa tăng 5,49%.</p><p>Chuyện đáng nhìn nằm ở thanh khoản. Giá trị giao dịch trên HoSE gần 14,1 nghìn tỷ đồng, tăng khoảng 4% so với phiên trước. Nhưng hơn 6 nghìn tỷ trong đó là giao dịch thỏa thuận, còn giá trị khớp lệnh chỉ hơn 8 nghìn tỷ, theo Vietnam News. Báo này nhận xét khớp lệnh thấp cho thấy dòng tiền vẫn còn e dè. Tính ra giao dịch thỏa thuận chiếm hơn 40% tổng giá trị. Đây là phép tính của riêng tôi từ hai con số trên, không phải con số của báo.</p><p>Nhóm ngân hàng cũng không dẫn dắt được. Trong 13 mã ngân hàng vốn hóa lớn, chỉ Sacombank (STB) tăng 1,55% và VietinBank (CTG) tăng 0,17%, theo Vietnam News. Khối ngoại mua ròng 93 tỷ đồng, phiên mua ròng thứ hai liên tiếp.</p><p>Về dự báo, Tuổi Trẻ ghi Chứng khoán Rồng Việt (VDSC) nói VN-Index vẫn nằm dưới đường trung bình 10 phiên ở 1.663 điểm và vùng 1.630 điểm là hỗ trợ gần. Chứng khoán Kafi dự báo biên độ 1.630 đến 1.680 điểm, và nói nếu mất mốc 1.600 điểm thì rủi ro điều chỉnh sâu hơn sẽ tăng. Chứng khoán Yuanta Việt Nam nêu tỉ lệ cổ phiếu thủng đáy một năm đã lên 9,8%.</p><h2>Nhận định</h2><p>Tôi hay thấy một cảm giác lạ khi chỉ số "hồi lại gần hết": mừng, rồi tự hỏi mình có nên mừng không. Nỗi sợ bị bẫy nói "tiền chưa vào thật đâu". Lòng tham nói "đáy rồi, kẻo lỡ". Nhưng con số thanh khoản cho thấy cả hai người đều chưa có bằng chứng. Tôi không đoán được 1.630 giữ hay vỡ. Quản trị vốn là chén thánh duy nhất, nên khi chưa chắc, tôi chọn volume vào lệnh nhỏ và giữ cho mình đủ sức ở lại đến phiên sau. Đây là góc nhìn giáo dục của kênh, không phải khuyến nghị đầu tư.</p><section class="source"><h3>Tham khảo</h3><p>Nhận định do When Lambo Vova tự viết dựa trên sự kiện và con số công khai. Không phải khuyến nghị mua bán hay dữ liệu giá hiện tại. Tham khảo các nguồn dưới đây, không viết lại bài của nguồn.</p><p><a href="https://vietnamnews.vn/economy/1806042/market-mixed-due-to-low-investors-sentiment.html" target="_blank" rel="noopener">Vietnam News (BIZHUB): Market mixed due to low investors sentiment, 8/12/2026 (VN-Index, độ rộng, thanh khoản khớp lệnh và thỏa thuận, VHM, MCH, ngân hàng, khối ngoại)</a></p><p><a href="https://tuoitre.vn/chung-khoan-8-12-vn-index-duoc-du-bao-ra-sao-truoc-ky-hop-cua-fed-10026120807595302.htm" target="_blank" rel="noopener">Tuổi Trẻ: Chứng khoán 8-12: VN-Index được dự báo ra sao trước kỳ họp của Fed?, của Nguyên Nguyên, 8/12/2026 (điểm đóng cửa 7/12, nhận định của VDSC, Kafi, Yuanta)</a></p></section></div>
+<div class="react" id="react"></div>
+<h2>Bình luận <span id="cc" style="color:var(--mut);font-size:15px"></span></h2>
+<div class="auth" id="auth"></div>
+<div id="form" style="display:none"><textarea id="txt" maxlength="1000" placeholder="Viết bình luận của bạn..."></textarea>
+<div class="row"><span id="cnt">0/1000</span><button class="send" id="send">Gửi</button></div></div>
+<div class="msg" id="msg"></div>
+<div id="list"></div>
+</div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,deleteDoc,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+const app=initializeApp({"apiKey":"AIzaSyAurSe_S3ldxuW3mOGb0ZN0WF38n1RMUhk","authDomain":"when-lambo-vova.firebaseapp.com","projectId":"when-lambo-vova","storageBucket":"when-lambo-vova.firebasestorage.app","messagingSenderId":"783393372866","appId":"1:783393372866:web:9aeddc6f48b772470c195b"});
+const auth=getAuth(app);auth.languageCode='vi';const db=getFirestore(app);
+const AID=new URLSearchParams(location.search).get('bai')||'vn-index-rot-13-diem-bat-lai-khop-lenh-8-nghin-ty-2026-12-08';
+const TYPES=[['like','👍','Thích','#4aa3ff'],['love','❤️','Yêu thích','#ff5a6e'],['haha','😆','Haha','#ffc83d'],['wow','😮','Wow','#ffc83d'],['sad','😢','Buồn','#ffc83d'],['angry','😡','Phẫn nộ','#ff7a3d']];
+const TM=Object.fromEntries(TYPES.map(t=>[t[0],t]));
+const $=id=>document.getElementById(id);let me=null,reacts=[],cms=[];const expanded=new Set();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(t){$('msg').textContent=t}
+function drawAuth(){const a=$('auth');if(!me){a.innerHTML='<button class="gbtn" id="in">Đăng nhập với Google</button><span>để thả cảm xúc và bình luận</span>';$('in').onclick=login;$('form').style.display='none'}else{a.innerHTML='<span>Đang dùng: <b style="color:var(--tx)">'+esc(me.displayName||'Bạn')+'</b></span><button class="link" id="out">Đăng xuất</button>';$('out').onclick=()=>signOut(auth);$('form').style.display='block'}}
+async function login(){say('');try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){say('Chưa đăng nhập được. Hãy thử lại.')}}
+function stats(t){const c={},n={};let mine=null,total=0;reacts.forEach(r=>{if(r.target!==t)return;c[r.type]=(c[r.type]||0)+1;total++;if(me&&r.uid===me.uid)mine=r.type});return {c,total,mine}}
+function widget(t,small){const s=stats(t);const m=s.mine&&TM[s.mine];
+const btn='<div class="rwrap" data-t="'+t+'"><div class="tray">'+TYPES.map(x=>'<button class="ropt" data-t="'+t+'" data-k="'+x[0]+'"><span class="tip">'+x[2]+'</span>'+x[1]+'</button>').join('')+'</div><button class="rmain'+(small?' sm':'')+(m?' on':'')+'" data-t="'+t+'"'+(m?' style="color:'+m[3]+'"':'')+'><span>'+(m?m[1]:'👍')+'</span><span>'+(m?m[2]:'Thích')+'</span></button></div>';
+const sum=s.total?'<div class="sum">'+TYPES.filter(x=>s.c[x[0]]).sort((a,b)=>s.c[b[0]]-s.c[a[0]]).map(x=>'<span class="ic" title="'+x[2]+'">'+x[1]+' '+s.c[x[0]]+'</span>').join('')+'<span>'+s.total+' lượt</span></div>':'';
+return small?btn+sum:sum+btn}
+function drawReact(){$('react').innerHTML=widget('a',false);drawCm()}
+async function setReact(t,k){if(!me){say('Đăng nhập với Google để thả cảm xúc.');return}const ref=doc(db,'articles',AID,'reactions',t+'_'+me.uid);const mine=stats(t).mine;try{if(mine===k)await deleteDoc(ref);else await setDoc(ref,{type:k,target:t,uid:me.uid,updatedAt:serverTimestamp()});say('')}catch(e){say('Chưa lưu được cảm xúc. Thử lại sau.')}}
+let openTray=null,hoverT=null,pressT=null,longFired=false;
+function showTray(w){hideTray();const tr=w.querySelector('.tray');tr.classList.add('open');openTray=tr}
+function hideTray(){if(openTray){openTray.classList.remove('open');openTray=null}}
+document.addEventListener('mouseover',e=>{const w=e.target.closest&&e.target.closest('.rwrap');if(w&&!matchMedia('(hover:none)').matches){clearTimeout(hoverT);if(!w.querySelector('.tray.open'))hoverT=setTimeout(()=>showTray(w),350)}});
+document.addEventListener('mouseout',e=>{const w=e.target.closest&&e.target.closest('.rwrap');if(w&&!w.contains(e.relatedTarget)){clearTimeout(hoverT);hoverT=setTimeout(hideTray,250)}});
+document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('.rmain');if(!b)return;longFired=false;clearTimeout(pressT);pressT=setTimeout(()=>{longFired=true;showTray(b.closest('.rwrap'))},450)},{passive:true});
+document.addEventListener('touchend',()=>clearTimeout(pressT),{passive:true});
+document.addEventListener('touchmove',()=>clearTimeout(pressT),{passive:true});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.rmain'))e.preventDefault()});
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('.ropt');if(o){hideTray();setReact(o.dataset.t,o.dataset.k);return}const m=e.target.closest&&e.target.closest('.rmain');if(m){if(longFired){longFired=false;return}hideTray();const t=m.dataset.t;const s=stats(t);setReact(t,s.mine||'like');return}if(!(e.target.closest&&e.target.closest('.tray')))hideTray()});
+function ago(d){if(!d)return 'vừa xong';const s=Math.floor((Date.now()-d.getTime())/1000);if(s<60)return 'vừa xong';if(s<3600)return Math.floor(s/60)+' phút';if(s<86400)return Math.floor(s/3600)+' giờ';return d.toLocaleDateString('vi-VN')}
+function isAdmin(){return me&&me.email==='nguyenhuuhoang2511workspace@gmail.com'}
+function cmHtml(c,isReply){const own=me&&c.uid&&me.uid===c.uid;
+if(c.gone)return '<div class="cm gone"><div class="h"><b>Bình luận đã xóa</b></div></div>';
+return '<div class="cm"><div class="h"><b>'+esc(c.name)+'</b><span>'+ago(c.createdAt&&c.createdAt.toDate())+'</span>'+(own||isAdmin()?'<button class="link del" data-id="'+c.id+'">Xóa</button>':'')+'</div><p>'+esc(c.text)+'</p><div class="rowc">'+widget(c.id,true)+(me?'<button class="link rbtn" style="text-decoration:none" data-id="'+c.id+'" data-root="'+(isReply?c.parentId:c.id)+'" data-name="'+esc(c.name)+'">Trả lời</button>':'')+'</div><div class="rbox" id="rb-'+c.id+'"></div></div>'}
+function tree(){const m={};cms.forEach(c=>{m[c.id]={...c,kids:[],t:c.createdAt?c.createdAt.toMillis():Date.now()}});const roots=[];Object.values(m).forEach(c=>{if(c.parentId){if(!m[c.parentId])m[c.parentId]={id:c.parentId,gone:true,kids:[],t:0};}});Object.values(m).forEach(c=>{if(c.parentId)m[c.parentId].kids.push(c)});Object.values(m).forEach(c=>{if(!c.parentId)roots.push(c)});return roots.sort((x,y)=>y.t-x.t)}
+function drawCm(){const open=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.rbox');if(open)return;$('cc').textContent='('+cms.length+')';
+$('list').innerHTML=cms.length?tree().map(c=>{const kids=c.kids.slice().sort((x,y)=>x.t-y.t);const ex=expanded.has(c.id);return cmHtml(c,false)+(kids.length?(ex?'<div class="rp">'+kids.map(k=>cmHtml(k,true)).join('')+'<button class="more" data-hide="'+c.id+'">Ẩn trả lời</button></div>':'<div class="rp"><button class="more" data-show="'+c.id+'">Xem thêm '+kids.length+' trả lời</button></div>'):'')}).join(''):'<div class="empty">Chưa có bình luận nào. Hãy là người đầu tiên.</div>';
+document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{try{await deleteDoc(doc(db,'articles',AID,'comments',b.dataset.id))}catch(e){say('Chưa xóa được.')}});
+document.querySelectorAll('.rbtn').forEach(b=>b.onclick=()=>openReply(b.dataset.id,b.dataset.root,b.dataset.name));
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{expanded.add(b.dataset.show);drawCm()});
+document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>{expanded.delete(b.dataset.hide);drawCm()})}
+let last=0;
+function openReply(id,root,name){const box=document.getElementById('rb-'+id);if(box.innerHTML){box.innerHTML='';return}document.querySelectorAll('.rbox').forEach(x=>x.innerHTML='');const isReply=root!==id;box.innerHTML='<textarea maxlength="1000" placeholder="Trả lời '+name+'..."></textarea><div class="row"><span></span><span><button class="ghost" data-c="1">Hủy</button><button class="send" data-s="1">Gửi</button></span></div>';const ta=box.querySelector('textarea');if(isReply)ta.value='@'+name+' ';ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);box.querySelector('[data-c]').onclick=()=>{box.innerHTML='';drawCm()};box.querySelector('[data-s]').onclick=async()=>{const t=ta.value.trim();if(!t||t===('@'+name))return;if(Date.now()-last<8000){say('Bạn bình luận hơi nhanh. Đợi vài giây rồi gửi tiếp.');return}try{await addDoc(collection(db,'articles',AID,'comments'),{uid:me.uid,name:me.displayName||'Bạn',text:t,parentId:root,createdAt:serverTimestamp()});last=Date.now();expanded.add(root);say('');box.innerHTML='';drawCm()}catch(e){say('Chưa gửi được câu trả lời. Thử lại sau.')}}}
+$('txt').oninput=()=>{$('cnt').textContent=$('txt').value.length+'/1000'};
+$('send').onclick=async()=>{const t=$('txt').value.trim();if(!me||!t)return;if(Date.now()-last<8000){say('Bạn bình luận hơi nhanh. Đợi vài giây rồi gửi tiếp.');return}$('send').disabled=true;try{await addDoc(collection(db,'articles',AID,'comments'),{uid:me.uid,name:me.displayName||'Bạn',text:t,createdAt:serverTimestamp()});$('txt').value='';$('cnt').textContent='0/1000';last=Date.now();say('')}catch(e){say('Chưa gửi được bình luận. Thử lại sau.')}$('send').disabled=false};
+onAuthStateChanged(auth,u=>{me=u;drawAuth();drawReact()});
+onSnapshot(collection(db,'articles',AID,'reactions'),s=>{reacts=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.target&&r.type&&TM[r.type]);drawReact()},()=>say('Chưa tải được cảm xúc.'));
+onSnapshot(query(collection(db,'articles',AID,'comments'),orderBy('createdAt','desc'),limit(300)),s=>{cms=s.docs.map(d=>({id:d.id,...d.data()}));drawCm()},()=>say('Chưa tải được bình luận.'));
+drawAuth();drawReact();
+</script></body></html>
