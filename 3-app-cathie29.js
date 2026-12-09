@@ -906,7 +906,7 @@ function promoBandHTML() {
         <p class="label">Quảng bá · Kênh YouTube</p>
         <h2 class="section">Video mới: nhận định phiên 9/11</h2>
         <p class="section-sub">Vàng, Bitcoin, Ethereum — xem trên kênh When Lambo Vova, rồi đọc lại số liệu ở đây. Trang không chạy quảng cáo bên ngoài; ô này quảng bá kênh của chính mình.</p>
-        <a class="btn" href="${CHANNEL_URL}" target="_blank" rel="noopener">Xem kênh When Lambo Vova</a>
+        <a class="btn" href="${CHANNEL_URL}" target="_blank" rel="noopener"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">Xem kênh When Lambo Vova</a>
       </div>
     </div>
   </div>`;
