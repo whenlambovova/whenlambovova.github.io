@@ -122,14 +122,14 @@ function newsView(n) {
 function newsArticleHTML(n) {
   if(n.originalCommentary) {
     const time = new Date(n.at).toLocaleString("vi-VN", {day:"numeric",month:"long",year:"numeric"});
-    return `<div class="article-grid" style="margin-top:36px"><div class="article"><span class="tag">Nhận định tự viết</span><h2 class="title">${esc(n.title)}</h2><p class="byline">When Lambo Vova · ${esc(time)}</p><p class="intro">${esc(n.summary)}</p>${n.image ? `<figure class="leadfig"><img class="lead" src="${esc(n.image)}" alt="${esc(n.imageAlt || "Minh họa")}"><figcaption>${esc(n.captext)}</figcaption></figure>` : ""}${n.body}<p class="source">Nội dung giáo dục, không phải khuyến nghị mua bán.</p><a class="back" href="#/tin-tuc">← Quay lại bài viết</a></div>${promoHTML()}</div>`;
+    return `<div class="article-grid" style="margin-top:36px"><div class="article"><span class="tag">Nhận định tự viết</span><h2 class="title">${esc(n.title)}</h2><p class="byline"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">When Lambo Vova · ${esc(time)}</p><p class="intro">${esc(n.summary)}</p>${n.image ? `<figure class="leadfig"><img class="lead" src="${esc(n.image)}" alt="${esc(n.imageAlt || "Minh họa")}"><figcaption>${esc(n.captext)}</figcaption></figure>` : ""}${n.body}<p class="source">Nội dung giáo dục, không phải khuyến nghị mua bán.</p><a class="back" href="#/tin-tuc">← Quay lại bài viết</a></div>${promoHTML()}</div>`;
   }
 
   const v = newsView(n);
   const time = new Date(n.at).toLocaleString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const pairs = v.pairs.length ? `<p><strong>Cặp liên quan:</strong> ${v.pairs.map(esc).join(", ")}. <a href="#/bang-gia">Xem bảng giá</a></p>` : "";
   const note = `<h3>Nhận định</h3>` + (v.note || "Tin này chỉ để bạn nắm thông tin. Hãy xem giá phản ứng thế nào trước khi rút ra kết luận.").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
-  return `<div class="article-grid" style="margin-top:36px"><div class="article"><span class="tag">Tin tức mới nhất · ${n.category ? esc(n.category) + " · " : ""}${esc(n.source)}</span><h2 class="title">${esc(v.title)}</h2><p class="byline">When Lambo Vova · ${esc(time)}</p><p class="intro">${esc(v.summary)}</p>${n.image ? `<figure class="leadfig"><img class="lead" src="${esc(n.image)}" alt="">${n.credit ? `<figcaption>${n.captext ? esc(n.captext) + " · " : ""}Ảnh: <a href="${esc(n.credit)}" target="_blank" rel="noopener">${esc(n.creditlabel || "Wikimedia Commons")}</a>${n.imageLicense ? ` · <a href="${esc(n.imageLicense)}" target="_blank" rel="noopener">Giấy phép ảnh</a>` : ""}</figcaption>` : ""}</figure>` : ""}${n.body || ""}${pairs}${note}<p class="source">Nội dung chỉ để tham khảo, không phải lời khuyên đầu tư.</p><p class="source" style="font-size:12px">Nguồn: ${esc(n.source)}.</p><a class="back" href="#/tin-tuc">← Quay lại Tin tức mới nhất</a></div>${promoHTML()}</div>`;
+  return `<div class="article-grid" style="margin-top:36px"><div class="article"><span class="tag">Tin tức mới nhất · ${n.category ? esc(n.category) + " · " : ""}${esc(n.source)}</span><h2 class="title">${esc(v.title)}</h2><p class="byline"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">When Lambo Vova · ${esc(time)}</p><p class="intro">${esc(v.summary)}</p>${n.image ? `<figure class="leadfig"><img class="lead" src="${esc(n.image)}" alt="">${n.credit ? `<figcaption>${n.captext ? esc(n.captext) + " · " : ""}Ảnh: <a href="${esc(n.credit)}" target="_blank" rel="noopener">${esc(n.creditlabel || "Wikimedia Commons")}</a>${n.imageLicense ? ` · <a href="${esc(n.imageLicense)}" target="_blank" rel="noopener">Giấy phép ảnh</a>` : ""}</figcaption>` : ""}</figure>` : ""}${n.body || ""}${pairs}${note}<p class="source">Nội dung chỉ để tham khảo, không phải lời khuyên đầu tư.</p><p class="source" style="font-size:12px">Nguồn: ${esc(n.source)}.</p><a class="back" href="#/tin-tuc">← Quay lại Tin tức mới nhất</a></div>${promoHTML()}</div>`;
 }
 
 async function loadNews(force) {
@@ -857,7 +857,7 @@ function articleHTML(key) {
     <div class="article">
       <span class="tag">${a.tag}</span>
       <h2 class="title">${a.title}</h2>
-      <p class="byline">When Lambo Vova · ${a.date}</p>
+      <p class="byline"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">When Lambo Vova · ${a.date}</p>
       <p class="intro">${a.intro}</p>
       ${a.image ? `<figure class="leadfig"><img class="lead" src="${esc(a.image)}" alt="${esc(a.captext || "Minh họa")}">${(a.captext || a.credit) ? `<figcaption>${a.captext ? esc(a.captext) : ""}${a.credit ? (a.captext ? " · " : "") + `Ảnh: <a href="${esc(a.credit)}" target="_blank" rel="noopener">${esc(a.creditlabel || "Wikimedia Commons")}</a>${a.imageLicense ? ` · <a href="${esc(a.imageLicense)}" target="_blank" rel="noopener">Giấy phép ảnh</a>` : ""}` : ""}</figcaption>` : ""}</figure>` : ""}
       ${a.body}
@@ -887,7 +887,7 @@ const VIDEO_ID = "lYPGX4-Kj48";
 function promoHTML() {
   return `<aside class="promo">
     <p class="label">Quảng bá</p>
-    <p class="pname">Kênh YouTube When Lambo Vova</p>
+    <p class="pname"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">Kênh YouTube When Lambo Vova</p>
     <p class="desc">Video ngắn mỗi ngày: tin nóng gắn với chart cặp …/USD, bài học từ các cú sập lịch sử. Xem video xong quay lại đây đọc số liệu cho kỹ.</p>
     <a class="thumb" href="${DAILY_VIEW_VIDEO}" target="_blank" rel="noopener">
       <img src="https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg" alt="Video nhận định phiên 9/11/2026 trên kênh When Lambo Vova">
@@ -920,7 +920,7 @@ const PAGES = {
         <p class="dateline">${new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
         <h2 class="big">Đọc thị trường <em>cho bớt mơ hồ.</em></h2>
         <p class="standfirst">Đây là nhật ký của When Lambo Vova. Giá đang chạy ở ngay trên, chart chỉ vẽ một bộ chỉ báo duy nhất mình dùng thật, còn bài viết là những lần thị trường dạy mình một bài học. Không điểm vào, không hứa hướng đi — chỉ dữ liệu và cách đọc. Sứ mệnh của trang: trang bị đủ nguyên liệu cho chef nhà đầu tư — tin tức và phân tích cơ bản, công cụ và kiến thức kỹ thuật, tâm lý thị trường hiện trạng, bài học từ quá khứ. Không lời khuyên mua bán.</p>
-        <p class="byline">When Lambo Vova · Bài do Vova soạn từ dữ liệu lịch sử</p>
+        <p class="byline"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">When Lambo Vova · Bài do Vova soạn từ dữ liệu lịch sử</p>
       </div>
       <figure>
         <img src="photo-markets.jpg" alt="Màn hình bảng giá thị trường trên điện thoại">
@@ -1044,7 +1044,7 @@ const PAGES = {
       <p class="section-sub">Trang web không thay kênh YouTube mà là bản chữ đi kèm: số liệu, nguồn, chart tĩnh.</p>
       <div class="article-list">
         <a class="article-item" href="${DAILY_VIEW_VIDEO}" target="_blank" rel="noopener"><span class="idx">01</span><span><span class="tag">YouTube · Nhận định</span><h3>Nhận định phiên 9/11/2026: Vàng, Bitcoin, Ethereum</h3><p>Video mẫu cho chuyên mục nhận định hằng ngày.</p></span></a>
-        <a class="article-item" href="${CHANNEL_URL}" target="_blank" rel="noopener"><span class="idx">02</span><span><span class="tag">YouTube · Kênh</span><h3>Toàn bộ kênh When Lambo Vova</h3><p>Tối thiểu 5 Shorts mỗi ngày: có tin nóng thì tin nóng đi trước, không có thì rà lại lịch sử cho bài học đau.</p></span></a>
+        <a class="article-item" href="${CHANNEL_URL}" target="_blank" rel="noopener"><span class="idx">02</span><span><span class="tag">YouTube · Kênh</span><h3><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">Toàn bộ kênh When Lambo Vova</h3><p>Tối thiểu 5 Shorts mỗi ngày: có tin nóng thì tin nóng đi trước, không có thì rà lại lịch sử cho bài học đau.</p></span></a>
       </div>
       <h3 style="font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:19px;margin:30px 0 12px">Xem ngay bản mới nhất</h3>
       <iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}" title="Nhận định phiên 9/11/2026 — When Lambo Vova" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
