@@ -67,6 +67,30 @@ nav.main a:hover,nav.main a.on{opacity:1;border-color:currentColor}
 #app{padding-bottom:64px}
 body.has-hero #app{background:var(--paper);color:var(--ink)}
 body.no-hero{padding-top:60px}
+
+/* ===== mobile ===== */
+@media (max-width:860px){
+  .topbar{padding:10px 14px;gap:10px;align-items:center}
+  .brand{font-size:15px;white-space:nowrap;flex:0 0 auto}
+  .mark{width:22px;height:22px;font-size:12px}
+  nav.main{gap:14px;overflow-x:auto;white-space:nowrap;flex:1 1 auto;-ms-overflow-style:none;scrollbar-width:none;padding:2px 0}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{font-size:10px;letter-spacing:.1em;padding-bottom:2px}
+  .chip{display:none}
+  .steps{top:auto;bottom:auto;left:14px;right:14px;top:64px;font-size:9px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .steps a{padding:0 9px;font-size:9px;letter-spacing:.1em}
+  .counter{display:none}
+  .hero-copy{left:14px;right:14px;bottom:96px}
+  #hero h1{font-size:clamp(30px,9vw,44px)}
+  .hero-sub{font-size:13px;line-height:1.55;max-width:100%}
+  .btn2{padding:10px 16px;font-size:11px}
+  .scrollhint{display:none}
+  .ticker-strip{padding:8px 14px;gap:18px;font-size:10.5px}
+}
+/* hide ticker scrollbar on desktop too */
+.ticker-strip{scrollbar-width:none;-ms-overflow-style:none}
+.ticker-strip::-webkit-scrollbar{display:none}
 </style>
 <link rel="stylesheet" href="styles.css?v=20261123b">
 </head>
