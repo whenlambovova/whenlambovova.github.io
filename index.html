@@ -60,7 +60,8 @@ nav.main a.on{color:var(--ink);border-color:var(--ink)}
 
 /* ticker: dải giá nằm trong dòng, nền sáng */
 .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper2)}
-.ticker .ticker-strip{border:0;background:transparent;padding:10px 28px;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.ticker .ticker-strip{border:0;background:transparent;padding:10px 28px;font-size:11.5px;color:var(--muted);letter-spacing:.03em;scrollbar-width:none;-ms-overflow-style:none}
+.ticker .ticker-strip::-webkit-scrollbar{display:none}
 .ticker .ticker-strip .sym{color:var(--ink);font-weight:500}
 .ticker .ticker-strip .up{color:#3f7f57}
 .ticker .ticker-strip .down{color:#a8503f}
