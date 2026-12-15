@@ -133,7 +133,7 @@ function newsArticleHTML(n) {
 }
 
 async function loadNews(force) {
-  const fresh = force ? null : cacheGet("wlv_art_original51", 30 * 60 * 1000);
+  const fresh = force ? null : cacheGet("wlv_art_original52", 30 * 60 * 1000);
   if (fresh) { newsItems = fresh; newsError = false; if (currentRoute === "tin-tuc") renderNews(); return; }
   try {
     const r = await fetch("2-news-cathie29.json?t=" + Date.now());
@@ -144,9 +144,9 @@ async function loadNews(force) {
     newsItems.forEach(n => { if(n.id === "chau-a-chot-phien-phan-hoa-2026-11-26") { const parts = n.body.split("\n"); parts[2] = "<p>Thị trường Hàn Quốc nhích lên sau mức thấp của phiên trước. Reuters ghi nhận KOSPI thu hẹp phần tăng sau khi ngân hàng trung ương tăng lãi suất và phát tín hiệu cứng rắn. Một nhịp hồi của chỉ số vì thế không có nghĩa sức ép chính sách đã biến mất.</p>"; n.body = parts.join("\n"); } });
     newsItems.forEach(n => { if(n.id === "hnx-ngung-giao-dich-hai-ngay-truoc-chuyen-hose-2026-11-24") { n.captext="Tòa nhà sở giao dịch chứng khoán, ảnh tư liệu minh họa việc chuyển sàn"; n.creditlabel="Wikimedia Commons"; } });
     newsError = false;
-    cacheSet("wlv_art_original51", newsItems);
+    cacheSet("wlv_art_original52", newsItems);
   } catch (e) {
-    const stale = cacheGetStale("wlv_art_original51");
+    const stale = cacheGetStale("wlv_art_original52");
     if (stale) { newsItems = stale.data; newsError = false; }
     else newsError = true;
   }
@@ -924,7 +924,6 @@ const PAGES = {
       </div>
       <figure>
         <img src="photo-markets.jpg" alt="Màn hình bảng giá thị trường trên điện thoại">
-        <figcaption>Bảng giá buổi sáng qua điện thoại · Ảnh: Unsplash</figcaption>
       </figure>
     </section>
     <hr class="rule">
