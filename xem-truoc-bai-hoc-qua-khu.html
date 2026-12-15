@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Một lệnh thua đã dạy gì | When Lambo Vova</title>
+<meta name="description" content="Trang mẫu kể chuyện cuộn 2.5D cho mục Bài học quá khứ của When Lambo Vova.">
+<meta name="theme-color" content="#14110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110e;
+  --ink:#f3ede3;
+  --ink-soft:#cfc6b8;
+  --gold:#d8c48a;
+  --gold-2:#cbb26a;
+  --red:#b65e51;
+  --card:rgba(13,11,9,.76);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:300;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ---------- STAGE: 3 lớp cảnh + lớp kính ---------- */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0a0908}
+.lyr{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.lyr img{display:block;width:100%;height:100%;object-fit:cover}
+
+.lyr-sky{height:158%;top:-30%}
+.lyr-sky img{object-position:50% 32%;opacity:.92}
+
+.lyr-city{top:auto;bottom:-16vh;height:54vh}
+.lyr-city img{object-position:50% 100%}
+
+.lyr-near{top:auto;bottom:-10vh;height:24vh}
+.lyr-near img{object-position:50% 100%;opacity:.95}
+
+/* kính: vệt mưa chạy + hạt + viền tối */
+.glass{position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    repeating-linear-gradient(101deg, rgba(255,255,255,.055) 0 1px, rgba(255,255,255,0) 1px 7px),
+    repeating-linear-gradient(97deg, rgba(255,255,255,.035) 0 1px, rgba(255,255,255,0) 1px 13px);
+  mix-blend-mode:screen;opacity:.5;
+  animation:rain 9s linear infinite;
+}
+@keyframes rain{from{background-position:0 0,0 0}to{background-position:-90px 640px,-140px 520px}}
+
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(10,9,8,0) 32%, rgba(10,9,8,.55) 76%, rgba(10,9,8,.88) 100%),
+    linear-gradient(180deg, rgba(10,9,8,.86) 0%, rgba(10,9,8,.22) 24%, rgba(10,9,8,0) 50%, rgba(10,9,8,.6) 100%);
+}
+.grain{position:absolute;inset:-50%;pointer-events:none;z-index:5;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(2) infinite;
+}
+@keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}100%{transform:translate(1%,-1%)}}
+
+/* ---------- NỘI DUNG ---------- */
+main{position:relative;z-index:10}
+.wrap{width:100%;max-width:34rem;margin:0 auto;padding:0 22px}
+
+.hero{min-height:100svh;min-height:100vh;display:grid;place-items:center;text-align:center;padding:14vh 0 10vh}
+.kicker{
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 22px;font-weight:500;
+}
+.hero h1{
+  font-family:'Playfair Display',Georgia,serif;font-weight:400;
+  font-size:clamp(2.3rem,7.4vw,4.1rem);line-height:1.12;margin:0 0 22px;
+  text-shadow:0 2px 30px rgba(0,0,0,.65);
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.sapo{
+  font-size:clamp(1rem,2.6vw,1.15rem);color:var(--ink-soft);margin:0 auto;max-width:26rem;
+  text-shadow:0 1px 18px rgba(0,0,0,.8);
+}
+.cue{margin:46px 0 0;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,237,227,.55)}
+.cue span{display:block;margin-top:10px;font-size:1rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+
+.ch{min-height:100svh;min-height:100vh;display:grid;place-items:center;padding:16vh 0}
+.card{
+  background:var(--card);
+  -webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);
+  border-left:2px solid var(--gold-2);
+  border-top:1px solid rgba(216,196,138,.10);
+  border-right:1px solid rgba(216,196,138,.06);
+  border-bottom:1px solid rgba(216,196,138,.06);
+  padding:30px 26px 32px;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(26px);
+  transition:opacity .95s cubic-bezier(.22,.7,.25,1),transform .95s cubic-bezier(.22,.7,.25,1);
+}
+.ch.in .card{opacity:1;transform:none}
+.num{
+  display:block;font-family:'Playfair Display',serif;font-size:.82rem;letter-spacing:.24em;
+  color:var(--gold);margin-bottom:12px;
+}
+.ch h2{
+  font-family:'Playfair Display',Georgia,serif;font-weight:400;
+  font-size:clamp(1.6rem,5vw,2.15rem);line-height:1.2;margin:0 0 18px;
+}
+.ch p{margin:0 0 14px;font-size:1.02rem;color:#e8e1d5}
+.ch p:last-child{margin-bottom:0}
+.lead{color:var(--ink-soft)}
+
+.end .card{border-left-color:var(--red)}
+.end h2{color:var(--gold)}
+.end .note{font-size:.85rem;color:rgba(207,198,184,.75);margin-top:22px}
+.end a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,196,138,.35)}
+.credit{font-size:.78rem;color:rgba(207,198,184,.6);line-height:1.6;margin-top:18px}
+
+.bar{position:fixed;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));z-index:20;transition:width .1s linear}
+
+@media (max-width:600px){
+  .card{padding:24px 20px 26px}
+  .lyr-city{height:44vh;bottom:-12vh}
+  .lyr-near{height:17vh}
+  .glass{opacity:.38}
+  .grain{animation:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lyr,.glass,.grain,.cue span{animation:none!important;transform:none!important}
+  .glass{opacity:.3}
+  .card{opacity:1!important;transform:none!important;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <div class="lyr lyr-sky" data-depth="0.06"><img src="anh-parallax/1-lop-1-troi-sao.webp" alt=""></div>
+  <div class="lyr lyr-city" data-depth="0.20"><img src="anh-parallax/2-lop-2-thanh-pho.webp" alt=""></div>
+  <div class="lyr lyr-near" data-depth="0.52"><img src="anh-parallax/3-lop-3-lan-can.webp" alt=""></div>
+  <div class="glass"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">Bài học quá khứ · Bản mẫu</p>
+      <h1>Một lệnh thua<br><em>đã dạy gì</em></h1>
+      <p class="sapo">Ai cũng có một lệnh mình nhớ mãi. Không phải lệnh lãi lớn nhất, mà là lệnh làm mình mất ngủ.</p>
+      <p class="cue">Cuộn xuống<span>↓</span></p>
+    </div>
+  </header>
+
+  <section class="ch">
+    <div class="wrap"><div class="card">
+      <span class="num">01</span>
+      <h2>Hai giờ sáng</h2>
+      <p>Bảng điện vẫn xanh. Mình ngồi nhìn cái lệnh đang lỗ, tay vẫn để trên chuột.</p>
+      <p>Không phải vì mình tin nó sẽ hồi. Vì mình sợ phải thừa nhận mình đã sai.</p>
+      <p class="lead">Ngoài cửa sổ, thành phố vẫn sáng. Trong nhà chỉ có mình và cái giá đang chạy ngược.</p>
+    </div></div>
+  </section>
+
+  <section class="ch">
+    <div class="wrap"><div class="card">
+      <span class="num">02</span>
+      <h2>Lúc bấm nút</h2>
+      <p>Lúc đó mình thấy đủ lý do để vào. Tin ra tốt. Nến bật qua đỉnh cũ. Ai cũng khoe lãi.</p>
+      <p>Mình không viết ra giấy mình sẽ sai ở đâu. Mình chỉ viết ra mình sẽ lãi bao nhiêu.</p>
+      <p class="lead">Đó là chỗ bắt đầu của mọi lệnh thua mình từng có.</p>
+    </div></div>
+  </section>
+
+  <section class="ch">
+    <div class="wrap"><div class="card">
+      <span class="num">03</span>
+      <h2>Cái giá</h2>
+      <p>Thua một khoản tiền thì còn kiếm lại được. Cái mất lớn hơn là niềm tin vào chính mình.</p>
+      <p>Mấy hôm sau mình vẫn vào lệnh, nhưng vào bằng tay run. Vào bằng tay run thì không giữ nổi kỷ luật.</p>
+      <p class="lead">Tài khoản nhỏ đi. Cái đầu cũng nhỏ đi.</p>
+    </div></div>
+  </section>
+
+  <section class="ch">
+    <div class="wrap"><div class="card">
+      <span class="num">04</span>
+      <h2>Điều học được</h2>
+      <p>Cắt lỗ không phải là thua. Cắt lỗ là trả một khoản tiền để biết mình sai ở đâu, lúc cái sai còn nhỏ.</p>
+      <p class="lead">Cái đắt nhất không phải khoản lỗ. Cái đắt nhất là khoản lỗ mình để chạy mãi, chỉ vì không dám nhìn vào nó.</p>
+    </div></div>
+  </section>
+
+  <section class="ch end">
+    <div class="wrap"><div class="card">
+      <span class="num">Nhận định</span>
+      <h2>Lệnh thua không nói bạn giỏi hay dở</h2>
+      <p>Một lệnh thua không nói gì về việc bạn giỏi hay dở. Nó chỉ nói rằng bạn đã vào lệnh mà chưa có kế hoạch cho lúc mình sai.</p>
+      <p>Quản trị vốn vẫn là chén thánh duy nhất. Biết trước mình mất bao nhiêu thì mới giữ được cái đầu lạnh để học tiếp. Không biết trước thì mỗi lệnh là một lần đặt cược cảm xúc.</p>
+      <p class="note">Đây là trang mẫu kỹ thuật, chưa đưa vào web chính. <a href="https://whenlambovova.github.io/">Về When Lambo Vova</a></p>
+      <p class="credit">Ảnh: J. Rodrigues / ESO (CC BY 4.0) và John Cunniff (CC BY 2.0), qua Wikimedia Commons. Ảnh được cắt lớp bằng công cụ xử lý ảnh, không dùng ảnh AI.</p>
+    </div></div>
+  </section>
+</main>
+
+<div class="bar" id="bar"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var layers = [].slice.call(document.querySelectorAll('.lyr'));
+  var bar = document.getElementById('bar');
+  var y = 0, ticking = false;
+
+  function render(){
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (reduce.matches) return;
+    for (var i = 0; i < layers.length; i++){
+      var d = parseFloat(layers[i].getAttribute('data-depth')) || 0;
+      layers[i].style.transform = 'translate3d(0,' + (-y * d).toFixed(1) + 'px,0)';
+    }
+  }
+  function onScroll(){ y = window.pageYOffset || document.documentElement.scrollTop; if(!ticking){ ticking = true; requestAnimationFrame(render); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+
+  var items = [].slice.call(document.querySelectorAll('.ch'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); });
+    }, {threshold:0.28, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // hook để chụp ảnh kiểm tra ở vị trí cuộn bất kỳ: #y=1200
+  var m = /^#y=(\d+)/.exec(location.hash);
+  if (m){
+    var Y = parseInt(m[1],10);
+    document.documentElement.style.scrollBehavior='auto';
+    var st = document.querySelector('.stage');
+    st.style.position='absolute'; st.style.top=Y+'px'; st.style.height='100vh';
+    document.documentElement.scrollTop = Y; document.body.scrollTop = Y; y = Y;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
