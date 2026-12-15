@@ -133,7 +133,7 @@ function newsArticleHTML(n) {
 }
 
 async function loadNews(force) {
-  const fresh = force ? null : cacheGet("wlv_art_original52", 30 * 60 * 1000);
+  const fresh = force ? null : cacheGet("wlv_art_original53", 30 * 60 * 1000);
   if (fresh) { newsItems = fresh; newsError = false; if (currentRoute === "tin-tuc") renderNews(); return; }
   try {
     const r = await fetch("2-news-cathie29.json?t=" + Date.now());
@@ -144,9 +144,9 @@ async function loadNews(force) {
     newsItems.forEach(n => { if(n.id === "chau-a-chot-phien-phan-hoa-2026-11-26") { const parts = n.body.split("\n"); parts[2] = "<p>Thị trường Hàn Quốc nhích lên sau mức thấp của phiên trước. Reuters ghi nhận KOSPI thu hẹp phần tăng sau khi ngân hàng trung ương tăng lãi suất và phát tín hiệu cứng rắn. Một nhịp hồi của chỉ số vì thế không có nghĩa sức ép chính sách đã biến mất.</p>"; n.body = parts.join("\n"); } });
     newsItems.forEach(n => { if(n.id === "hnx-ngung-giao-dich-hai-ngay-truoc-chuyen-hose-2026-11-24") { n.captext="Tòa nhà sở giao dịch chứng khoán, ảnh tư liệu minh họa việc chuyển sàn"; n.creditlabel="Wikimedia Commons"; } });
     newsError = false;
-    cacheSet("wlv_art_original52", newsItems);
+    cacheSet("wlv_art_original53", newsItems);
   } catch (e) {
-    const stale = cacheGetStale("wlv_art_original52");
+    const stale = cacheGetStale("wlv_art_original53");
     if (stale) { newsItems = stale.data; newsError = false; }
     else newsError = true;
   }
@@ -532,7 +532,55 @@ function barsHTML() {
   return `<h2 class="section">Biến động 24 giờ</h2><div class="card bars">${rows}</div>`;
 }
 
-const ARTICLES = {
+const ARTICLES = {"thanh-khoan-vi-sao-ban-khong-ban-duoc-dung-luc": {
+    image: "1-12-kienthuc-thanhkhoan.jpg", captext: "Hình ảnh minh họa",
+    tag: "Kiến thức · Khái niệm cơ bản", date: "Ngày 15 tháng 12 năm 2026", title: "Thanh khoản: vì sao có những lúc bạn muốn bán mà không bán được đúng giá",
+    intro: "Mọi người hay nói mua dễ bán khó. Nhưng khó ở đây không phải vì bạn không bấm được lệnh, mà vì lúc bạn cần bán thì không có ai mua. Bài này nói về thanh khoản bằng ba ví dụ thật trong tuần này.",
+    body: `
+      <p>Thanh khoản là gì, nói thật đơn giản: là việc có bao nhiêu người sẵn sàng mua đúng lúc bạn muốn bán, và họ chấp nhận trả giá nào. Càng nhiều người mua, bạn càng bán được gần giá bạn thấy trên bảng. Càng ít người mua, bạn càng phải bán rẻ hơn, hoặc phải chờ.</p>
+      <p>Ba ví dụ trong tuần này, đều là số liệu công khai.</p>
+      <p>Một, thị trường chứng khoán Việt Nam. Phiên 14/12, sàn HOSE giao dịch khoảng 12.743 tỷ đồng, thấp hơn khoảng 19 phần trăm so với mức bình quân 20 phiên. Nghĩa là người mua ít đi. Người muốn bán một lượng lớn trong phiên đó sẽ phải hạ giá mới khớp được.</p>
+      <p>Hai, chuyện giao dịch thỏa thuận. Cũng trong phiên đó, riêng HDB bị bán ròng khoảng 696 tỷ đồng, chủ yếu qua thỏa thuận. Thỏa thuận là hai bên tự thỏa thuận giá với nhau ngoài sàn. Nó không phải dòng tiền bán tháo, nhưng nó cho thấy một điều: muốn bán khối lượng lớn mà không làm giá sập, người ta phải tìm người mua riêng, không bán trên bảng điện.</p>
+      <p>Ba, chuyện crypto sáng 15/12. Khoảng 350 triệu USD vị thế đòn bẩy bị thanh lý trong bốn giờ, theo CoinGlass, trong đó hơn 330 triệu USD là lệnh đặt cược giá lên. Thanh lý là gì: khi giá đi ngược, sàn tự đóng lệnh của bạn ở mức giá đang có, bất kể bạn muốn hay không. Trong lúc cả sàn cùng bị đóng lệnh, người mua biến mất, và giá trượt nhanh hơn bình thường.</p>
+      <p>Ba ví dụ đó dẫn tới một kết luận rất đơn giản mà nhiều người bỏ qua: thanh khoản là thứ quyết định bạn có bán được hay không, chứ không phải ý muốn của bạn. Bạn có thể quyết định mua, nhưng bạn không quyết định được lúc nào có người mua.</p>
+      <p>Vậy làm gì với hiểu biết đó? Ba việc, không cần công cụ gì phức tạp.</p>
+      <ul>
+        <li>Nhìn thanh khoản trước khi nhìn giá. Một mã tăng giá trong phiên thanh khoản teo là một mã dễ sập khi có người bán thật.</li>
+        <li>Đừng bao giờ để mình ở tình thế buộc phải bán. Đó chính là lý do quản trị vốn quan trọng: nếu volume vào lệnh nhỏ, bạn không bị buộc bán lúc thị trường xấu.</li>
+        <li>Hiểu rằng với đòn bẩy, bạn không còn quyền quyết định thời điểm bán. Sàn quyết định thay bạn.</li>
+      </ul>
+      <p>Quan điểm của kênh Vova: quản trị vốn là điều quan trọng nhất, coi nó như chén thánh duy nhất. Đây là quan điểm của kênh, không phải bảo đảm kết quả.</p>
+      <p>Điểm nhẹ lòng: hiểu thanh khoản không làm bạn kiếm được nhiều hơn ngay hôm nay. Nó chỉ giúp bạn không bị kẹt đúng vào lúc bạn cần tiền nhất. Đó thường là khác biệt lớn nhất giữa người còn chơi và người đã rời sàn.</p>
+      <h3>Một câu hỏi để tự nhìn lại mình (đây là gợi ý của người viết bài, không phải lời khuyên mua bán):</h3>
+      <ul>
+        <li>Nếu ngày mai bạn cần bán toàn bộ danh mục trong một phiên, bạn có bán được gần giá trên bảng không, hay sẽ phải hạ giá thật sâu?</li>
+      </ul>`,
+    takeaway: "Nhận định: bạn quyết định được lúc mua, nhưng không quyết định được lúc có người mua. Giữ volume vào lệnh nhỏ để không bao giờ bị buộc phải bán trong phiên thanh khoản teo.",
+    source: "Nội dung giáo dục, không phải khuyến nghị mua bán hay phân bổ vốn. Số liệu tham khảo: <a href=\"https://htv.vn/thi-truong-ngay-15-12-vang-sjc-giam-con-1355-trieu-dong-vn-index-nhich-len-1662-diem-dau-brent-di-ngang-o-muc-8478-usd-newzmoney-222261215062002698.htm\" target=\"_blank\" rel=\"noopener\">HTV NewZMoney 15/12/2026</a> và <a href=\"https://www.livemint.com/market/bitcoin-weakens-as-macro-headwinds-compound-security-concerns-11797301360015.html\" target=\"_blank\" rel=\"noopener\">Bloomberg qua Livemint 15/12/2026</a>.",
+    back: "#/kien-thuc", backLabel: "Quay lại Kiến thức",
+  },
+"trading-in-the-zone-mark-douglas-xac-suat": {
+    image: "2-13-thuvien-trading-in-the-zone.jpg", captext: "Hình ảnh minh họa",
+    tag: "Kiến thức · Thư viện Vova", date: "Ngày 15 tháng 12 năm 2026", title: "Bạn thắng ba lệnh liền rồi thua một lệnh và mất hết? Cuốn sách này nói trúng chỗ đó",
+    intro: "Mark Douglas viết Trading in the Zone cho một loại người rất cụ thể: người đã có phương pháp, đã biết phân tích, mà tài khoản vẫn không lớn lên. Cuốn sách do New York Institute of Finance xuất bản, lời giới thiệu của Thom Hartle.",
+    body: `
+      <p>Có một nghịch lý mà gần như ai giao dịch đủ lâu cũng gặp: phương pháp không sai, nhật ký lệnh vẫn dương, mà tài khoản cứ đi ngang rồi lùi. Cuốn Trading in the Zone của Mark Douglas được viết để trả lời đúng câu hỏi đó.</p>
+      <p>Luận điểm trung tâm của sách rất gọn: giao dịch là một trò chơi xác suất, nhưng não người không được thiết kế để chơi trò xác suất. Não người muốn chắc chắn, muốn đúng, muốn kiểm soát. Thị trường thì không cho cả ba thứ đó.</p>
+      <p>Douglas nhắc đi nhắc lại một câu mà người mới hay bỏ qua: bất cứ điều gì cũng có thể xảy ra. Không phải để làm mình sợ, mà để mình thôi đặt cược vào việc lần này chắc chắn đúng. Khi bạn tin chắc, bạn vào lệnh to. Khi bạn chấp nhận xác suất, bạn vào lệnh đều.</p>
+      <p>Ông cũng nói một điều nghe hơi lạ: bạn không cần biết lệnh tiếp theo thắng hay thua thì mới kiếm được tiền. Cái bạn cần là một lợi thế có xác suất tốt hơn ngẫu nhiên, và đủ số lần lặp lại để xác suất đó có tác dụng. Nói cách khác, lợi thế chỉ trả tiền khi bạn sống đủ lâu để chơi đủ nhiều lệnh.</p>
+      <p>Chỗ này nối thẳng vào chuyện hôm nay. Sáng 15/12, khoảng 350 triệu USD vị thế đòn bẩy bị thanh lý trong bốn giờ, hơn 330 triệu USD là lệnh đặt cược giá lên. Những người đó không nhất thiết phân tích sai. Họ chỉ đặt cược quá lớn vào một lần, và bị loại khỏi cuộc chơi trước khi xác suất kịp trả tiền.</p>
+      <p>Phần thực hành của sách cũng rất đáng chép ra: viết ra quy trình trước khi vào lệnh, chấp nhận mức lỗ đã định, và đánh giá mình bằng việc có làm đúng quy trình hay không, không phải bằng lệnh đó lãi hay lỗ. Nghe đơn giản, làm được thì khó, vì nó đi ngược bản năng thích được khen của con người.</p>
+      <p>Quan điểm của kênh Vova: quản trị vốn là điều quan trọng nhất, coi nó như chén thánh duy nhất. Cuốn sách này là một trong những chỗ nói rõ nhất vì sao lại như vậy. Đây là quan điểm của kênh, không phải bảo đảm kết quả.</p>
+      <p>Điểm nhẹ lòng: nếu bạn từng thắng liền ba lệnh rồi thua một lệnh và mất hết, bạn không dốt. Bạn chỉ đang chơi một trò xác suất bằng tâm lý của người cần chắc chắn. Cuốn sách này nói về khoảng cách giữa hai thứ đó.</p>
+      <h3>Một câu hỏi để tự nhìn lại mình (đây là gợi ý của người viết bài, không phải lời khuyên mua bán):</h3>
+      <ul>
+        <li>Ba lệnh gần nhất của bạn: bạn đánh giá mình bằng kết quả lãi lỗ, hay bằng việc có làm đúng quy trình đã viết ra?</li>
+      </ul>`,
+    takeaway: "Nhận định: lợi thế chỉ trả tiền khi bạn sống đủ lâu để chơi đủ nhiều lệnh. Vì vậy việc giữ được vốn quan trọng hơn việc đúng trong một lần cược.",
+    source: "Nội dung giáo dục, không phải khuyến nghị mua bán. Sách tham khảo: Mark Douglas, Trading in the Zone, New York Institute of Finance, lời giới thiệu của Thom Hartle. <a href=\"https://search.worldcat.org/title/Trading-in-the-zone-:-master-the-market-with-confidence-discipline-and-a-winning-attitude/oclc/44914203\" target=\"_blank\" rel=\"noopener\">Bản ghi thư mục WorldCat</a>.",
+    back: "#/kien-thuc", backLabel: "Quay lại Kiến thức",
+  },
+
   "nhan-dinh-24-11": {"image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Bitcoin_on_Laptop_Keyboard.jpg/1280px-Bitcoin_on_Laptop_Keyboard.jpg", "credit": "https://commons.wikimedia.org/wiki/File:Bitcoin_on_Laptop_Keyboard.jpg", "creditlabel": "Wikimedia Commons", "captext": "Biểu tượng Bitcoin trên bàn phím laptop", "tag": "Tin tức · Nhận định", "date": "Ngày 24 tháng 11 năm 2026", "title": "Nhận định sáng 24/11: Phố Wall bật mạnh, Bitcoin chưa theo kịp, VN-Index chờ dòng tiền", "intro": "Bản sáng thứ Ba 24/11 dùng phiên Mỹ 23/11 đã đóng cửa, phiên Việt Nam 23/11 và dữ liệu giá cập nhật khoảng 06:17-06:20 giờ Việt Nam. Không điểm vào, không dự đoán chắc chắn, không lời khuyên mua bán.", "body": "<h3>Cú hồi đang phân hóa</h3><p>Nasdaq Composite tăng 6,51% lên 24.089,56 điểm; S&P 500 tăng 4,73% lên 7.237,17; Dow Jones tăng 3,01% lên 49.595,31 trong phiên Mỹ 23/11, theo CNBC. Nvidia tăng hơn 31% sau tin Jensen Huang trở lại. Đây là cú hồi rất mạnh sau tuần bán tháo, không phải bằng chứng mọi khoản giảm đã được bù lại.</p><p>Bitcoin có lúc bật gần 64.500 USD sau tin Nvidia rồi lùi về quanh 61.000 USD trong phiên theo CoinDesk. Dữ liệu CoinGecko gần 06:20 cho giá khoảng 61.424 USD. Giá này thuộc thời điểm ghi nhận, không phải báo giá liên tục. Tương quan với Nasdaq không buộc Bitcoin tăng cùng tỷ lệ mỗi ngày.</p><h3>Khung ngày Bitcoin còn dưới các đường trung bình</h3><p>Từ chuỗi giá ngày CoinGecko, mẫu gần nhất gồm cả điểm giá hiện tại cho MA 20 khoảng 68.550 USD, MA 50 khoảng 76.188 USD và MA 200 khoảng 72.241 USD. Giá vẫn thấp hơn cả ba đường. Đây là phép mô tả theo chuỗi tổng hợp của nguồn, có thể khác nến của từng sàn; điểm cuối chưa phải ngày UTC hoàn tất nên các giá trị còn thay đổi.</p><p>Nhịp hồi ngắn hạn và trạng thái yếu trên khung ngày có thể cùng tồn tại. Cần quan sát giá có giữ được phần hồi và sức mua có lan rộng hay không, thay vì mặc định một cây nến mạnh đã xác nhận đảo chiều.</p><h3>Vàng, bạc và thị trường Việt Nam</h3><p>Gold-api.com lúc khoảng 06:17 cho vàng 3.629,60 USD/oz và bạc 43,068 USD/oz. Đây là giá quốc tế, không phải niêm yết vàng bạc trong nước. Phiên Mỹ trước đó vàng hồi mạnh ngay cả khi USD tăng, cho thấy vai trò của nhu cầu tiền mặt và giải chấp có thể khiến quan hệ thường thấy thay đổi.</p><p>VN-Index kết phiên 23/11 ở 1.697,14 điểm, tăng 8,35 điểm, trong khi giá trị giao dịch HOSE gần 12.691 tỷ đồng. Khối ngoại bán ròng khoảng 419 tỷ đồng trên HOSE. Một phiên hồi đã xuất hiện, nhưng dòng tiền và độ lan tỏa cần được đánh giá tiếp trong phiên 24/11, không mượn sự hưng phấn ở Mỹ để kết luận thay.</p><h3>Tâm lý và dòng tiền: đọc đúng ngày</h3><p>VIX phiên Mỹ 23/11 ở 26,62 theo CBOE qua Yahoo Finance, giảm khoảng 25,8%. Fear & Greed crypto vẫn là 11/100 với dấu thời gian ngày 23/11 UTC vì bản ngày mới chưa được công bố khi kiểm. Hai thước đo phản ánh hai thị trường, không có nghĩa một bên sai.</p><p>Farside lúc khoảng 06:18 ghi dòng tiền ETF Bitcoin spot phiên Mỹ 23/11 tạm tính -61,1 triệu USD, IBIT cùng nhiều quỹ chưa có số. Không đọc ô chưa báo là dòng tiền bằng không. Phiên 20/11 nay đã đủ số, tổng -669,2 triệu USD, trong đó IBIT -544,7 triệu USD.</p><p><a href=\"#/tam-ly\">Xem tâm lý các thị trường</a> · <a href=\"#/tin-tuc\">Đọc các bản tin mới</a>.</p>", "takeaway": "Giá hồi mạnh không làm rủi ro biến mất. Hôm nay cần nhìn thị trường nào giữ được nhịp hồi và có dòng tiền đi cùng. Quản trị vốn là chén thánh duy nhất; volume vào lệnh không chạy theo cảm xúc của bảng điện.", "source": "Nguồn: CNBC, CoinDesk, CoinGecko, CBOE qua Yahoo Finance, alternative.me, Farside Investors, gold-api.com, CafeF, Thời báo Tài chính Việt Nam.", "back": "#/tin-tuc", "backLabel": "Quay lại Tin tức mới nhất"},
   "nhan-dinh-23-11": {
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Bitcoin_on_Laptop_Keyboard.jpg/1280px-Bitcoin_on_Laptop_Keyboard.jpg", credit: "https://commons.wikimedia.org/wiki/File:Bitcoin_on_Laptop_Keyboard.jpg", creditlabel: "Wikimedia Commons", captext: "Biểu tượng bitcoin trên bàn phím laptop",
@@ -1009,14 +1057,14 @@ const PAGES = {
       <p class="section-sub">Những khái niệm nền để đọc chart và quản trị rủi ro. Muốn xem các vụ thật trong quá khứ thì qua mục Bài học quá khứ. Nội dung giáo dục, không phải khuyến nghị đầu tư.</p>
       <div class="article-list">
         <a class="article-item has-thumb" href="#/bai/don-bay-ky-quy"><span class="idx">01</span><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Bloomberg_Terminal_and_keyboard.JPG/1280px-Bloomberg_Terminal_and_keyboard.JPG" alt="" loading="lazy"><span><span class="tag">Khái niệm cơ bản</span><h3>Đòn bẩy và ký quỹ</h3><p>Vì sao tài khoản có thể về 0 nhanh.</p></span></a>
-        <a class="article-item has-thumb" href="#/bai/quan-tri-rui-ro"><span class="idx">02</span><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Frankfurt_am_Main%2C_Skulptur_-Bulle_%26_B%C3%A4r-_--_2015_--_6760.jpg/1280px-Frankfurt_am_Main%2C_Skulptur_-Bulle_%26_B%C3%A4r-_--_2015_--_6760.jpg" alt="" loading="lazy"><span><span class="tag">Khái niệm cơ bản</span><h3>Quản trị rủi ro trước khi vào lệnh</h3><p>Mức lỗ quyết định khối lượng, không ngược lại.</p></span></a>
+        <a class="article-item has-thumb" href="#/bai/quan-tri-rui-ro"><span class="idx">02</span><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Frankfurt_am_Main%2C_Skulptur_-Bulle_%26_B%C3%A4r-_--_2015_--_6760.jpg/1280px-Frankfurt_am_Main%2C_Skulptur_-Bulle_%26_B%C3%A4r-_--_2015_--_6760.jpg" alt="" loading="lazy"><span><span class="tag">Khái niệm cơ bản</span><h3>Quản trị rủi ro trước khi vào lệnh</h3><p>Mức lỗ quyết định khối lượng, không ngược lại.</p></span></a><a class="article-item has-thumb" href="#/bai/thanh-khoan-vi-sao-ban-khong-ban-duoc-dung-luc"><span class="idx">03</span><img class="thumb" src="1-12-kienthuc-thanhkhoan.jpg" alt="" loading="lazy"><span><span class="tag">Khái niệm cơ bản</span><h3>Thanh khoản: vì sao có những lúc bạn muốn bán mà không bán được đúng giá</h3><p>Mua dễ bán khó, và khó nhất là lúc cần bán thì không có người mua.</p></span></a>
       </div>
       <h2 class="section" style="margin-top:44px">Thư viện Vova</h2>
       <p class="section-sub">Sách tài chính đã xuất bản chính thức, Vova đọc và kể lại bằng lời mình. Nội dung giáo dục, không phải khuyến nghị đầu tư.</p>
       <div class="article-list">
         <a class="article-item has-thumb" href="#/bai/tam-ly-hoc-ve-tien-read-fuscone"><span class="idx">01</span><img class="thumb" src="9-thu-vien-tam-ly-tien01.png" alt="" loading="lazy"><span><span class="tag">Thư viện Vova</span><h3>Bạn đỏ tài khoản và tự hỏi mình dốt à? Câu chuyện người quét sàn để lại 8 triệu đô sẽ làm bạn nhẹ lòng</h3><p>Ronald Read sửa xe 25 năm, quét sàn 17 năm, chết đi để lại hơn 8 triệu đô. Richard Fuscone từng học Harvard, làm giám đốc ở Merrill Lynch, rồi mất cả nhà.</p></span></a>
         <a class="article-item has-thumb" href="#/bai/bai-tap-chien-luoc-ngach"><span class="idx">02</span><img class="thumb" src="10-thu-vien-chien-luoc-ngach01.png" alt="" loading="lazy"><span><span class="tag">Thư viện Vova</span><h3>Bạn đang ôm hai chục mã mà chẳng hiểu mã nào? Một gia đình đã chọn đúng một chỗ và đứng yên đó</h3><p>Hai gia đình, cùng năm 2000, cùng một số vốn. Theo lời tác giả, hai mươi năm sau một nhà có hơn 6 tỷ cùng dòng tiền mỗi tháng, nhà kia vừa đủ mua căn chung cư. Cuốn Bài Tập Chiến Lược Ngách kể vì sao.</p></span></a>
-        <a class="article-item has-thumb" href="#/bai/tu-duy-nha-dau-tu-chi-phi-chim"><span class="idx">03</span><img class="thumb" src="11-thu-vien-chi-phi-chim01.png" alt="" loading="lazy"><span><span class="tag">Thư viện Vova</span><h3>Bạn đang ôm một mã lỗ và chỉ chờ nó về bờ? Chuyện căn nhà 450.000 đô nói giùm nỗi lòng đó</h3><p>Có một cặp vợ chồng không chịu bán nhà vì giá bán thấp hơn giá mua, và phải trả giá bằng nhiều năm đi làm xa mệt mỏi. Nhiều nhà đầu tư cũng làm vậy với những mã đang lỗ.</p></span></a>
+        <a class="article-item has-thumb" href="#/bai/tu-duy-nha-dau-tu-chi-phi-chim"><span class="idx">03</span><img class="thumb" src="11-thu-vien-chi-phi-chim01.png" alt="" loading="lazy"><span><span class="tag">Thư viện Vova</span><h3>Bạn đang ôm một mã lỗ và chỉ chờ nó về bờ? Chuyện căn nhà 450.000 đô nói giùm nỗi lòng đó</h3><p>Có một cặp vợ chồng không chịu bán nhà vì giá bán thấp hơn giá mua, và phải trả giá bằng nhiều năm đi làm xa mệt mỏi. Nhiều nhà đầu tư cũng làm vậy với những mã đang lỗ.</p></span></a><a class="article-item has-thumb" href="#/bai/trading-in-the-zone-mark-douglas-xac-suat"><span class="idx">04</span><img class="thumb" src="2-13-thuvien-trading-in-the-zone.jpg" alt="" loading="lazy"><span><span class="tag">Thư viện Vova</span><h3>Bạn thắng ba lệnh liền rồi thua một lệnh và mất hết? Cuốn sách này nói trúng chỗ đó</h3><p>Mark Douglas: lợi thế chỉ trả tiền khi bạn sống đủ lâu để chơi đủ nhiều lệnh.</p></span></a>
       </div>
       <h2 class="section" style="margin-top:44px">Từ điển nhanh</h2>
       <p class="section-sub">Những từ hay gặp trong video và bài viết. Nội dung giáo dục, không phải khuyến nghị đầu tư.</p>
