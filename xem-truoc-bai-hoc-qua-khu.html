@@ -48,8 +48,10 @@ body{
 .tape img{height:100%;width:auto;display:block;flex:none;filter:contrast(1.1)}
 @keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-.lyr-gold{top:auto;bottom:-3vh;height:32vh}
-.lyr-gold img{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.lyr-gold{top:auto;bottom:-4vh;height:40vh}
+.lyr-gold img{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.5) 82%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.5) 82%,transparent 100%)}
 
 .vignette{position:absolute;inset:0;pointer-events:none;z-index:4;
   background:
@@ -133,7 +135,7 @@ main{position:relative;z-index:10}
       <img src="anh-parallax/5-bang-gia-chay.webp" alt="">
     </div>
   </div>
-  <div class="lyr lyr-gold" data-depth="0.34"><img src="anh-parallax/6-thoi-vang.webp" alt=""></div>
+  <div class="lyr lyr-gold" data-depth="0.16"><img src="anh-parallax/6-thoi-vang.webp" alt=""></div>
   <div class="vignette"></div>
   <div class="grain"></div>
 </div>
