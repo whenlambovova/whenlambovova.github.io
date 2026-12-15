@@ -72,9 +72,11 @@ a:hover{text-decoration:none;color:var(--ink)}
 
 .ticker-strip{
   border-top:0;border-bottom:1px solid var(--hairline);background:var(--paper-2);
+  scrollbar-width:none;-ms-overflow-style:none;
   padding:9px var(--gut);font-size:11px;letter-spacing:.06em;
   font-family:var(--mono);color:var(--ink-soft);
 }
+.ticker-strip::-webkit-scrollbar{display:none;height:0}
 .ticker-strip .t{margin-right:30px}
 .ticker-strip .sym{letter-spacing:.16em;color:var(--ink)}
 
