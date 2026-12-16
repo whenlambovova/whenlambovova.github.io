@@ -44,7 +44,7 @@ jobs:
             parseRss('/tmp/rss_vne.xml', 'VnExpress Kinh doanh');
             parseRss('/tmp/rss_cafef.xml', 'CafeF');
             rssItems.sort((a, b) => b.at - a.at);
-            const yh = (p, oldv) => { try { const r = rd(p).chart.result[0]; const c = r.meta.regularMarketPrice; const pc = r.meta.chartPreviousClose; return (c && pc) ? { price: c, changePct: (c - pc) / pc * 100 } : (oldv || null); } catch(e) { return oldv || null; } };
+            const yh = (p, oldv) => { try { const r = rd(p).chart.result[0]; const q = (r.indicators.quote[0].close || []).filter(v => typeof v === 'number' && isFinite(v)); const c = (r.meta && r.meta.regularMarketPrice) || q[q.length - 1]; const pc = q.length > 1 ? q[q.length - 2] : (r.meta && r.meta.chartPreviousClose); return (c && pc) ? { price: c, changePct: (c - pc) / pc * 100 } : (oldv || null); } catch(e) { return oldv || null; } };
             const vang = (v && v.prices) ? {
               at: v.timestamp * 1000,
               sjc: { buy: v.prices.BTSJC?.buy || null, sell: v.prices.BTSJC?.sell || null, change: v.prices.BTSJC?.change_buy || null },
