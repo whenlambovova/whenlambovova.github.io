@@ -1,7 +1,15 @@
+# TAM DUNG 18/12/2026.
+# Workflow nay da tat lich chay. Ly do: phan nen co phieu My chua duoc bat tren
+# website, nen file data/us-candles.json va data/us-list.json khong duoc trang nao
+# doc. Workflow van chay moi 3 gio, do thoi gian GitHub Actions va bao loi moi
+# lan vi nguon danh sach Nasdaq (api.nasdaq.com/api/screener) khong con tra du
+# lieu. Bon lan chay lien tiep that bai tu 22:56 ngay 17/12/2026.
+#
+# Khi nao lam phan nen co phieu My that su: dung lai workflow cung luc voi viec
+# chon nguon danh sach moi (thay Nasdaq screener), roi moi bat lai lich chay.
+# Khong bat lai lich khi chua co nguon danh sach moi.
 name: Refresh US stock candle cache
 on:
-  schedule:
-    - cron: '23 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
