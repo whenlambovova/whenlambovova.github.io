@@ -25,6 +25,7 @@ const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</
 /* ---------- Market data ---------- */
 let tickers = []; // {id, price, changePct}
 let tickerError = false;
+let tickerRetries = 0;
 let lastUpdate = null;
 
 /* Cache: localStorage, stale allowed on error. live.json (written by a free
@@ -96,11 +97,17 @@ async function loadTickers() {
         id: s.id, price: data[s.id].usd, changePct: data[s.id].usd_24h_change || 0,
       }));
       tickerError = false;
+      tickerRetries = 0;
       cacheSet("wlv_tickers", tickers);
     } catch (e) {
       const stale = cacheGetStale("wlv_tickers");
       if (stale) { tickers = stale.data; tickerError = false; lastUpdate = new Date(stale.at); }
-      else { tickers = []; tickerError = true; }
+      else {
+        tickers = [];
+        tickerRetries += 1;
+        if (tickerRetries < 4) { tickerError = false; setTimeout(() => { loadTickers(); }, 4000 * tickerRetries); }
+        else { tickerError = true; }
+      }
     }
   }
   renderTickerStrip();
@@ -1026,7 +1033,7 @@ const PAGES = {
       <p class="label">Thị trường</p>
       <h2 class="section">Tin tức mới nhất</h2>
       <p class="section-sub">Các bài mới là nhận định tự viết của When Lambo Vova, tham khảo thông tin từ các nguồn có ghi tên. Nội dung chỉ để tham khảo, không phải lời khuyên đầu tư.</p>
-      <p class="label" style="margin-top:18px">Mục tiêu 3 bài nhận định mỗi ngày, ưu tiên chất lượng</p>
+      <p class="label" style="margin-top:18px">Bài nhận định tự viết, cập nhật trong ngày</p>
       <div id="news-cats" style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px"></div>
       <div class="article-list" id="news-auto"><p class="muted">Đang tải tin…</p></div>
       <p class="label" style="margin-top:18px">Bài nhận định của Vova</p>
