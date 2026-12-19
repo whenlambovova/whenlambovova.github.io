@@ -90,8 +90,13 @@ async function loadTickers() {
       }
       if (!data) {
         const ids = SYMBOLS.map((s) => s.id).join(",");
-        data = await fetchJSON(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
-        lastUpdate = new Date();
+        try {
+          data = await fetchJSON(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+          lastUpdate = new Date();
+        } catch (err) {
+          if (live && live.tickers) { data = live.tickers; lastUpdate = new Date(live.at); }
+          else throw err;
+        }
       }
       tickers = SYMBOLS.filter((s) => data[s.id]).map((s) => ({
         id: s.id, price: data[s.id].usd, changePct: data[s.id].usd_24h_change || 0,
