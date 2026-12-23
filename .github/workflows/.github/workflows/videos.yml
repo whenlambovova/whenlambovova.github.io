@@ -1,0 +1,65 @@
+name: Cap nhat video moi nhat
+
+# Tu dong lay video dai moi nhat tren kenh When Lambo Vova va ghi ra videos.json.
+# Chay moi ngay 01:15 UTC (08:15 gio Viet Nam), co the bam chay tay.
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch channel feed and write videos.json
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, xml.etree.ElementTree as ET
+
+          CHANNEL_ID = "UCjvHds99FOnlUJsVYAFIqVw"
+          URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
+          ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+          req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
+          raw = urllib.request.urlopen(req, timeout=30).read()
+          root = ET.fromstring(raw)
+          items = []
+          for e in root.findall("a:entry", ns)[:12]:
+              vid = e.find("yt:videoId", ns).text
+              title = (e.find("a:title", ns).text or "").replace(" | When Lambo Vova", "").strip()
+              pub = e.find("a:published", ns).text
+              items.append({
+                  "id": vid,
+                  "title": title,
+                  "published": pub,
+                  "url": "https://www.youtube.com/watch?v=" + vid,
+                  "thumb": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid,
+              })
+          if not items:
+              raise SystemExit("feed rong, khong ghi de")
+          data = {
+              "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": URL,
+              "channel": "https://www.youtube.com/@WhenLamboVova",
+              "videos": items,
+          }
+          with open("videos.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=1)
+          print("videos:", len(items), "moi nhat:", items[0]["published"], items[0]["title"])
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- videos.json; then
+            echo "khong doi"
+          else
+            git add videos.json
+            git commit -m "cap nhat video moi nhat $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
