@@ -1,0 +1,63 @@
+name: Cap nhat tam ly thi truong
+
+# Tu dong cap nhat chi so Fear & Greed cua crypto tu alternative.me moi ngay.
+# Chi ghi lai phan so lieu (date_short, fng_value, fng_label); phan binh luan
+# note / markets / flows do nguoi viet giu nguyen, khong bi ghi de.
+# Chay 01:05 UTC (08:05 gio Viet Nam), co the bam chay tay.
+
+on:
+  schedule:
+    - cron: "5 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Fear and Greed and update data/sentiment.json
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+
+          path = "data/sentiment.json"
+          with open(path, encoding="utf-8") as f:
+              cur = json.load(f)
+
+          req = urllib.request.Request("https://api.alternative.me/fng/?limit=1",
+                                       headers={"User-Agent": "Mozilla/5.0"})
+          data = json.load(urllib.request.urlopen(req, timeout=30))["data"][0]
+          value = int(data["value"])
+          ts = int(data["timestamp"])
+          day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc)
+          labels = {
+              "Extreme Fear": "Sợ hãi tột độ",
+              "Fear": "Sợ hãi",
+              "Neutral": "Trung tính",
+              "Greed": "Tham lam",
+              "Extreme Greed": "Tham lam tột độ",
+          }
+          label = labels.get(data.get("value_classification", ""), data.get("value_classification", ""))
+
+          cur["date_short"] = day.strftime("%d/%m") + ":"
+          cur["fng_value"] = value
+          cur["fng_label"] = "%s · số công bố ngày %s UTC" % (label, day.strftime("%d/%m"))
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(cur, f, ensure_ascii=False, indent=1)
+          print("fng", value, cur["date_short"])
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/sentiment.json; then
+            echo "khong doi"
+          else
+            git add data/sentiment.json
+            git commit -m "cap nhat tam ly thi truong $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
