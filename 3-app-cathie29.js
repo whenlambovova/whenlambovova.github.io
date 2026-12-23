@@ -1093,7 +1093,7 @@ const PAGES = {
       </div>
     </section>
     ${promoBandHTML()}`,
-  "tam-ly": () => `<section class="blk" style="margin-top:40px"><p class="label">Tâm lý thị trường</p><h2 class="section">Sợ hãi hay tham lam, ở thị trường crypto</h2><p class="section-sub">Chỉ số Fear and Greed của crypto, lấy tự động mỗi ngày từ Alternative.me. Điểm thấp là sợ hãi, điểm cao là tham lam. Đây là thước đo gián tiếp, không phải cảm xúc của mọi nhà đầu tư, và không dùng để chọn mua bán.</p><div class="sentiment-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin:26px 0"><section class="sentiment-card" data-sentiment="crypto"><p class="label">Crypto</p><svg class="sentiment-gauge" viewBox="0 0 320 235" role="img" aria-label="Đồng hồ tâm lý crypto"><title>Đồng hồ tâm lý crypto</title><path d="M51.94,189.33 A115,115 0 0 1 65.80,84.04" fill="none" stroke="#b65e51" stroke-width="22"/><path d="M65.80,84.04 A115,115 0 0 1 138.06,37.11" fill="none" stroke="#cb9861" stroke-width="22"/><path d="M138.06,37.11 A115,115 0 0 1 181.94,37.11" fill="none" stroke="#c7bb83" stroke-width="22"/><path d="M181.94,37.11 A115,115 0 0 1 254.20,84.04" fill="none" stroke="#98ae83" stroke-width="22"/><path d="M254.20,84.04 A115,115 0 0 1 268.06,189.33" fill="none" stroke="#609584" stroke-width="22"/><text x="28.44" y="201.88" text-anchor="middle" fill="currentColor" font-size="11">0</text><text x="45.32" y="73.70" text-anchor="middle" fill="currentColor" font-size="11">25</text><text x="160.00" y="14.00" text-anchor="middle" fill="currentColor" font-size="11">50</text><text x="274.68" y="73.70" text-anchor="middle" fill="currentColor" font-size="11">75</text><text x="291.56" y="201.88" text-anchor="middle" fill="currentColor" font-size="11">100</text><g id="fng-needle" transform="rotate(0 160 150)"><line x1="160" y1="150" x2="55.06" y2="146.34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="150" r="7" fill="currentColor"/></g><text x="30" y="226" fill="currentColor" font-size="11">Sợ hãi</text><text x="290" y="226" text-anchor="end" fill="currentColor" font-size="11">Tham lam</text></svg><div class="gauge-score"><h3 style="font-size:32px;margin:8px 0"><span id="fng-score">--</span><small style="font-size:14px"> /100</small></h3><strong id="fng-label">Đang tải số mới nhất</strong></div><p style="font-size:12px;line-height:1.7" id="fng-date">Đang tải ngày dữ liệu</p><p style="font-size:12px;line-height:1.7">Chỉ số do Alternative.me công bố cho thị trường crypto. Không đại diện chứng khoán hoặc kim loại.</p><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Nguồn: Alternative.me</a></section></div><div id="sentiment-box" class="sentiment-live" style="margin:6px 0 10px;padding:16px 18px;border:1px solid var(--line,#d9d2c4);border-radius:12px"><p class="muted">Đang tải nhận định mới nhất…</p></div><p>Điểm thấp không bảo đảm tạo đáy, điểm cao không bảo đảm sắp giảm. Quản trị vốn là chén thánh duy nhất, volume vào lệnh không chạy theo một con số tâm lý.</p><p class="source">Số liệu tự động từ Alternative.me, cập nhật mỗi ngày. Dữ liệu tham khảo, không phải lời khuyên đầu tư.</p><style>.sentiment-card{padding:24px;border:1px solid var(--hairline);border-radius:12px;background:var(--paper-2)}.sentiment-card a{font-size:12px}.sentiment-gauge{display:block;width:100%;max-width:340px;margin:22px auto 0;color:var(--ink);overflow:visible}.gauge-score{text-align:center;margin:0 0 24px}.sentiment-card .gauge-score h3{font-variant-numeric:tabular-nums}.sentiment-card p{overflow-wrap:anywhere}</style></section>`,
+  "tam-ly": () => `<section class="blk" style="margin-top:40px"><p class="label">Tâm lý thị trường</p><h2 class="section">Sợ hãi hay tham lam, ở 5 thị trường</h2><p class="section-sub">Mỗi đồng hồ lấy số từ một nguồn có thẩm quyền, ghi rõ số thô, ngày số liệu và link nguồn. Thang 0 đến 100: 0 đến 20 sợ hãi tột độ, 20 đến 40 sợ hãi, 40 đến 60 trung tính, 60 đến 80 tham lam, 80 đến 100 tham lam tột độ. Đây là thước đo gián tiếp, không phải cảm xúc của mọi nhà đầu tư, và không dùng để chọn mua bán.</p><div class="sentiment-grid" id="sent-gauges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;margin:26px auto;max-width:1040px"><p class="muted">Đang tải 5 đồng hồ…</p></div><div id="sentiment-box" class="sentiment-live" style="margin:6px 0 10px;padding:16px 18px;border:1px solid var(--line,#d9d2c4);border-radius:12px"><p class="muted">Đang tải nhận định mới nhất…</p></div><p>Điểm thấp không bảo đảm tạo đáy, điểm cao không bảo đảm sắp giảm. Quản trị vốn là chén thánh duy nhất, volume vào lệnh không chạy theo một con số tâm lý.</p><p class="source">Số liệu tự động: crypto từ Alternative.me mỗi ngày, chứng khoán Mỹ từ chỉ số VIX của CBOE mỗi ngày, vàng và bạc từ CFTC Commitments of Traders mỗi tuần, chứng khoán Việt Nam tự tính từ giá đóng cửa HOSE mỗi ngày. Dữ liệu tham khảo, không phải lời khuyên đầu tư.</p><style>.sentiment-card{padding:24px;border:1px solid var(--hairline);border-radius:12px;background:var(--paper-2)}.sentiment-card a{font-size:12px}.sentiment-gauge{display:block;width:100%;max-width:340px;margin:22px auto 0;color:var(--ink);overflow:visible}.gauge-score{text-align:center;margin:0 0 24px}.g-chip{display:inline-block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--hairline);background:var(--paper)}.sentiment-card .gauge-raw{font-variant-numeric:tabular-nums}.sentiment-card .gauge-score h3{font-variant-numeric:tabular-nums}.sentiment-card p{overflow-wrap:anywhere}</style></section>`,
   "bai-hoc": () => `
     <section class="blk" style="margin-top:40px">
       <p class="label">Bài học quá khứ</p>
@@ -1358,6 +1358,30 @@ function route() {
   if (page === "demo") { demoMount(); loadGold(); }
 }
 
+function renderSentGauges(list) {
+  const box = document.getElementById("sent-gauges");
+  if (!box || !Array.isArray(list) || !list.length) return;
+  box.innerHTML = list.map((g) => {
+    const score = Number(g.score);
+    const deg = (isFinite(score) ? score : 0) * 1.8;
+    const shown = isFinite(score) ? String(Math.round(score * 10) / 10).replace(".", ",") : "--";
+    return `<section class="sentiment-card" data-sentiment="${esc(g.id || "")}">` +
+      `<p class="label">${esc(g.name || "")}</p>` +
+      `<svg class="sentiment-gauge" viewBox="0 0 320 235" role="img" aria-label="Đồng hồ tâm lý ${esc(g.name || "")}">` +
+      `<title>Đồng hồ tâm lý ${esc(g.name || "")}</title>` +
+      `<path d="M51.94,189.33 A115,115 0 0 1 65.80,84.04" fill="none" stroke="#b65e51" stroke-width="22"/><path d="M65.80,84.04 A115,115 0 0 1 138.06,37.11" fill="none" stroke="#cb9861" stroke-width="22"/><path d="M138.06,37.11 A115,115 0 0 1 181.94,37.11" fill="none" stroke="#c7bb83" stroke-width="22"/><path d="M181.94,37.11 A115,115 0 0 1 254.20,84.04" fill="none" stroke="#98ae83" stroke-width="22"/><path d="M254.20,84.04 A115,115 0 0 1 268.06,189.33" fill="none" stroke="#609584" stroke-width="22"/><text x="28.44" y="201.88" text-anchor="middle" fill="currentColor" font-size="11">0</text><text x="45.32" y="73.70" text-anchor="middle" fill="currentColor" font-size="11">25</text><text x="160.00" y="14.00" text-anchor="middle" fill="currentColor" font-size="11">50</text><text x="274.68" y="73.70" text-anchor="middle" fill="currentColor" font-size="11">75</text><text x="291.56" y="201.88" text-anchor="middle" fill="currentColor" font-size="11">100</text>` +
+      `<g transform="rotate(${deg} 160 150)"><line x1="160" y1="150" x2="55.06" y2="146.34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="150" r="7" fill="currentColor"/></g>` +
+      `<text x="30" y="226" fill="currentColor" font-size="11">Sợ hãi</text><text x="290" y="226" text-anchor="end" fill="currentColor" font-size="11">Tham lam</text></svg>` +
+      `<div class="gauge-score"><h3 style="font-size:32px;margin:8px 0">${shown}<small style="font-size:14px"> /100</small></h3><strong>${esc(g.label || "")}</strong></div>` +
+      `<p class="gauge-raw" style="font-size:13px;line-height:1.7;margin:0 0 6px">${esc(g.raw || "")}</p>` +
+      (g.note ? `<p style="font-size:12px;line-height:1.7;margin:0 0 6px">${esc(g.note)}</p>` : "") +
+      `<p style="font-size:12px;line-height:1.7;margin:0 0 6px">Mốc dữ liệu: ${esc(g.asof || "")} · ${esc(g.cadence || "")}</p>` +
+      `<a href="${esc(g.url || "#")}" target="_blank" rel="noopener">Nguồn: ${esc(g.source || "")}</a>` +
+      (g.auto === false ? ` <span class="g-chip">chỉ số tự tính</span>` : "") +
+      `</section>`;
+  }).join("");
+}
+
 async function loadSentiment() {
   const box = document.getElementById("sentiment-box");
   if (!box) return;
@@ -1376,6 +1400,7 @@ async function loadSentiment() {
       s.flows.forEach((p) => { h += `<p>${esc(p)}</p>`; });
     }
     box.innerHTML = h;
+    renderSentGauges(s.gauges);
     const score = document.getElementById("fng-score");
     if (score) score.textContent = String(s.fng_value);
     const lab = document.getElementById("fng-label");
