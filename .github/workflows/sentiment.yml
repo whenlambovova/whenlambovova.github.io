@@ -1,8 +1,13 @@
 name: Cap nhat tam ly thi truong
 
-# Tu dong cap nhat chi so Fear & Greed cua crypto tu alternative.me moi ngay.
-# Chi ghi lai phan so lieu (date_short, fng_value, fng_label); phan binh luan
-# note / markets / flows do nguoi viet giu nguyen, khong bi ghi de.
+# Tu dong cap nhat 5 dong ho tam ly trong data/sentiment.json:
+#   crypto  - Alternative.me Fear and Greed (hang ngay)
+#   My      - CBOE VIX, quy ra phan vi 3 nam (hang ngay)
+#   Viet Nam- tu tinh do rong HOSE: % so ma dong cua tren MA20 (hang ngay)
+#   vang    - CFTC Commitments of Traders, vi the rong dau co / tong hop dong mo, phan vi 3 nam (hang tuan)
+#   bac     - nhu vang
+# Chi ghi lai phan so lieu (gauges, date_short, fng_value, fng_label).
+# Phan binh luan note / markets / flows do nguoi viet giu nguyen, khong bi ghi de.
 # Chay 01:05 UTC (08:05 gio Viet Nam), co the bam chay tay.
 
 on:
@@ -18,37 +23,163 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch Fear and Greed and update data/sentiment.json
+      - name: Fetch 5 sentiment sources and update data/sentiment.json
         run: |
           python3 - <<'PY'
-          import json, urllib.request, datetime
+          import json, urllib.request, datetime, csv, io, statistics, traceback
+
+          UA = {"User-Agent": "Mozilla/5.0 (compatible; whenlambovova.github.io data bot)"}
+          def get(url, timeout=60):
+              req = urllib.request.Request(url, headers=UA)
+              return urllib.request.urlopen(req, timeout=timeout).read()
 
           path = "data/sentiment.json"
           with open(path, encoding="utf-8") as f:
               cur = json.load(f)
 
-          req = urllib.request.Request("https://api.alternative.me/fng/?limit=1",
-                                       headers={"User-Agent": "Mozilla/5.0"})
-          data = json.load(urllib.request.urlopen(req, timeout=30))["data"][0]
-          value = int(data["value"])
-          ts = int(data["timestamp"])
-          day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc)
-          labels = {
-              "Extreme Fear": "Sợ hãi tột độ",
-              "Fear": "Sợ hãi",
-              "Neutral": "Trung tính",
-              "Greed": "Tham lam",
-              "Extreme Greed": "Tham lam tột độ",
-          }
-          label = labels.get(data.get("value_classification", ""), data.get("value_classification", ""))
+          old = {g.get("id"): g for g in (cur.get("gauges") or [])}
+          new = {}
 
-          cur["date_short"] = day.strftime("%d/%m") + ":"
-          cur["fng_value"] = value
-          cur["fng_label"] = "%s · số công bố ngày %s UTC" % (label, day.strftime("%d/%m"))
+          def label_of(v):
+              if v < 20: return "Sợ hãi tột độ"
+              if v < 40: return "Sợ hãi"
+              if v < 60: return "Trung tính"
+              if v < 80: return "Tham lam"
+              return "Tham lam tột độ"
+
+          def num(x):
+              return ("%.1f" % x).replace(".", ",")
+
+          def pct_rank(vals, cur_val):
+              if not vals: return None
+              return 100.0 * sum(1 for v in vals if v <= cur_val) / len(vals)
+
+          # 1. crypto ------------------------------------------------------
+          try:
+              d = json.loads(get("https://api.alternative.me/fng/?limit=1"))["data"][0]
+              v = int(d["value"])
+              day = datetime.datetime.fromtimestamp(int(d["timestamp"]), datetime.timezone.utc)
+              cur["date_short"] = day.strftime("%d/%m") + ":"
+              cur["fng_value"] = v
+              cur["fng_label"] = "%s · số công bố ngày %s UTC" % (label_of(v), day.strftime("%d/%m"))
+              new["crypto"] = {
+                  "id": "crypto", "name": "Crypto", "score": float(v), "label": label_of(v),
+                  "raw": "Chỉ số gốc %d/100" % v,
+                  "asof": day.strftime("%d/%m/%Y"), "cadence": "cập nhật mỗi ngày",
+                  "source": "Alternative.me · Fear and Greed Index",
+                  "url": "https://alternative.me/crypto/fear-and-greed-index/",
+                  "auto": True, "note": ""
+              }
+          except Exception:
+              traceback.print_exc()
+
+          # 2. chung khoan My: VIX phan vi 3 nam ---------------------------
+          try:
+              raw = get("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv").decode("utf-8", "ignore")
+              rows = [r for r in csv.reader(io.StringIO(raw)) if len(r) >= 5 and r[0] != "DATE"]
+              closes = [(r[0], float(r[4])) for r in rows]
+              window = closes[-756:]
+              cur_close = closes[-1][1]
+              p = pct_rank([v for _, v in window], cur_close)
+              d0 = datetime.datetime.strptime(window[-1][0], "%m/%d/%Y")
+              new["us"] = {
+                  "id": "us", "name": "Chứng khoán Mỹ", "score": round(p, 1), "label": label_of(p),
+                  "raw": "VIX %s · phân vị %d/100 của 3 năm" % (("%.2f" % cur_close).replace(".", ","), round(p)),
+                  "asof": "đóng cửa " + d0.strftime("%d/%m/%Y"), "cadence": "cập nhật mỗi ngày",
+                  "source": "CBOE · chỉ số biến động VIX",
+                  "url": "https://www.cboe.com/tradable_products/vix/",
+                  "auto": True, "note": "Quy đổi: phân vị 3 năm của VIX, cùng thước đo với vàng và bạc."
+              }
+          except Exception:
+              traceback.print_exc()
+
+          # 3. Viet Nam: do rong HOSE --------------------------------------
+          try:
+              since = (datetime.date.today() - datetime.timedelta(days=70)).isoformat()
+              url = ("https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&size=100000"
+                     "&q=floor:HOSE~date:gte:" + since)
+              d = json.loads(get(url))
+              by_day = {}
+              for r in d.get("data", []):
+                  by_day.setdefault(r["date"], {})[r["code"]] = r
+              days = sorted(by_day)
+              if len(days) >= 21:
+                  last = days[-1]
+                  prev20 = days[-21:-1]
+                  above = tot = 0
+                  for code, r in by_day[last].items():
+                      hist = [by_day[x][code]["close"] for x in prev20 if code in by_day[x]]
+                      if len(hist) >= 15:
+                          ma = sum(hist) / len(hist)
+                          tot += 1
+                          if r["close"] > ma:
+                              above += 1
+                  if tot:
+                      p = 100.0 * above / tot
+                      new["vn"] = {
+                          "id": "vn", "name": "Chứng khoán Việt Nam", "score": round(p, 1), "label": label_of(p),
+                          "raw": "%s%% số mã HOSE đóng cửa trên MA20 (%d mã)" % (num(p), tot),
+                          "asof": datetime.datetime.strptime(last, "%Y-%m-%d").strftime("%d/%m/%Y"),
+                          "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
+                          "source": "Tự tính từ giá đóng cửa HOSE",
+                          "url": "https://www.hsx.vn/",
+                          "auto": False,
+                          "note": "Chỉ số tự tính từ giá đóng cửa HOSE, không phải chỉ số của tổ chức nào."
+                      }
+          except Exception:
+              traceback.print_exc()
+
+          # 4 + 5. vang, bac: CFTC COT -------------------------------------
+          metals = [
+              ("gold", "088691", "Vàng", "vàng COMEX",
+               "Vị thế đầu cơ ròng nói về vị thế của giới đầu cơ, không phải dự báo giá vàng tăng hay giảm."),
+              ("silver", "084691", "Bạc", "bạc COMEX",
+               "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."),
+          ]
+          for gid, code, name, contract, note in metals:
+              try:
+                  url = ("https://publicreporting.cftc.gov/resource/6dca-aqww.json?$where=cftc_contract_market_code='"
+                         + code + "'&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=160"
+                         "&$select=report_date_as_yyyy_mm_dd,open_interest_all,noncomm_positions_long_all,noncomm_positions_short_all")
+                  rows = json.loads(get(url))
+                  series = []
+                  for r in rows:
+                      try:
+                          oi = float(r["open_interest_all"])
+                          nl = float(r["noncomm_positions_long_all"])
+                          ns = float(r["noncomm_positions_short_all"])
+                          series.append((r["report_date_as_yyyy_mm_dd"][:10], (nl - ns) / oi * 100.0))
+                      except Exception:
+                          pass
+                  series.sort()
+                  if series:
+                      cur_date, cur_val = series[-1]
+                      p = pct_rank([v for _, v in series], cur_val)
+                      new[gid] = {
+                          "id": gid, "name": name, "score": round(p, 1), "label": label_of(p),
+                          "raw": "Vị thế ròng %s%% tổng hợp đồng mở · phân vị %d/100 của 3 năm" % (num(cur_val), round(p)),
+                          "asof": "số " + datetime.datetime.strptime(cur_date, "%Y-%m-%d").strftime("%d/%m/%Y"),
+                          "cadence": "cập nhật mỗi tuần",
+                          "source": "CFTC · Commitments of Traders, " + contract,
+                          "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+                          "auto": True, "note": note
+                      }
+              except Exception:
+                  traceback.print_exc()
+
+          order = ["crypto", "us", "vn", "gold", "silver"]
+          merged = []
+          for gid in order:
+              if gid in new:
+                  merged.append(new[gid])
+              elif gid in old:
+                  merged.append(old[gid])
+          cur["gauges"] = merged
+          cur["gauges_updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
           with open(path, "w", encoding="utf-8") as f:
               json.dump(cur, f, ensure_ascii=False, indent=1)
-          print("fng", value, cur["date_short"])
+          print("gauges:", [(g["id"], g["score"]) for g in merged])
           PY
       - name: Commit if changed
         run: |
