@@ -3,6 +3,54 @@
 const CHANNEL_URL = "https://www.youtube.com/@WhenLamboVova";
 const DAILY_VIEW_VIDEO = "https://youtu.be/lYPGX4-Kj48";
 
+const VIDEOS_JSON = "videos.json";
+let LATEST_VIDEO = null;
+const FALLBACK_VIDEO = { id: "lYPGX4-Kj48", url: DAILY_VIEW_VIDEO, title: "Video nhận định mới nhất trên kênh When Lambo Vova", published: "" };
+function vNow() { return LATEST_VIDEO || FALLBACK_VIDEO; }
+function vDateText(v) {
+  if (!v || !v.published) return "";
+  const d = new Date(v.published);
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
+}
+function videoCardHTML() {
+  const v = vNow();
+  const when = vDateText(v);
+  return `<a class="article-item has-thumb" href="${v.url}" target="_blank" rel="noopener"><span class="idx">01</span>`
+    + `<img class="thumb" src="${v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg")}" alt="Video nhận định mới nhất trên kênh When Lambo Vova" loading="lazy">`
+    + `<span><span class="tag">Video · Nhận định</span><h3>${v.title}</h3>`
+    + `<p>${when ? ("Đăng ngày " + when + ". ") : ""}Video dài mới nhất trong ngày trên kênh When Lambo Vova, tự cập nhật từ nguồn video của kênh.</p></span></a>`;
+}
+async function loadVideos() {
+  try {
+    const r = await fetch(VIDEOS_JSON + "?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && Array.isArray(d.videos) && d.videos.length) {
+      LATEST_VIDEO = d.videos[0];
+      refreshVideoBlocks();
+    }
+  } catch (e) {}
+}
+function refreshVideoBlocks() {
+  const v = vNow();
+  const when = vDateText(v);
+  const card = document.getElementById("home-latest");
+  if (card) card.innerHTML = videoCardHTML();
+  const bandImg = document.getElementById("promo-band-img");
+  if (bandImg) bandImg.src = v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg");
+  const bandLink = document.getElementById("promo-band-link");
+  if (bandLink) bandLink.href = v.url;
+  const bandTitle = document.getElementById("promo-band-title");
+  if (bandTitle) bandTitle.textContent = v.title;
+  const bandSub = document.getElementById("promo-band-sub");
+  if (bandSub) bandSub.textContent = (when ? ("Đăng ngày " + when + ". ") : "") + "Video dài nhận định thị trường mới nhất, xem trên kênh When Lambo Vova, rồi đọc lại số liệu ở đây. Trang không chạy quảng cáo bên ngoài; ô này quảng bá kênh của chính mình.";
+  const asideImg = document.getElementById("promo-aside-img");
+  if (asideImg) asideImg.src = v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg");
+  const asideLink = document.getElementById("promo-aside-link");
+  if (asideLink) asideLink.href = v.url;
+}
+
 const SYMBOLS = [
   { id: "bitcoin", pair: "BTC/USD", name: "Bitcoin" },
   { id: "ethereum", pair: "ETH/USD", name: "Ethereum" },
@@ -949,8 +997,8 @@ function promoHTML() {
     <p class="label">Quảng bá</p>
     <p class="pname"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">Kênh YouTube When Lambo Vova</p>
     <p class="desc">Video ngắn mỗi ngày: tin nóng gắn với chart cặp …/USD, bài học từ các cú sập lịch sử. Xem video xong quay lại đây đọc số liệu cho kỹ.</p>
-    <a class="thumb" href="${DAILY_VIEW_VIDEO}" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg" alt="Video nhận định phiên 9/11/2026 trên kênh When Lambo Vova">
+    <a class="thumb" id="promo-aside-link" href="${vNow().url}" target="_blank" rel="noopener">
+      <img id="promo-aside-img" src="${vNow().thumb || ("https://i.ytimg.com/vi/" + vNow().id + "/hqdefault.jpg")}" alt="Video nhận định mới nhất trên kênh When Lambo Vova">
     </a>
     <a class="btn" href="${CHANNEL_URL}" target="_blank" rel="noopener">Xem kênh</a>
     <p class="pnote">Ô này là quảng bá của chính trang, không phải quảng cáo bên thứ ba.</p>
@@ -959,13 +1007,13 @@ function promoHTML() {
 function promoBandHTML() {
   return `<div class="promo-band">
     <div class="promo-band-inner">
-      <a class="thumb" href="${DAILY_VIEW_VIDEO}" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg" alt="Video nhận định phiên 9/11/2026 trên kênh When Lambo Vova">
+      <a class="thumb" id="promo-band-link" href="${vNow().url}" target="_blank" rel="noopener">
+        <img id="promo-band-img" src="${vNow().thumb || ("https://i.ytimg.com/vi/" + vNow().id + "/hqdefault.jpg")}" alt="Video nhận định mới nhất trên kênh When Lambo Vova">
       </a>
       <div>
         <p class="label">Quảng bá · Kênh YouTube</p>
-        <h2 class="section">Video mới: nhận định phiên 9/11</h2>
-        <p class="section-sub">Vàng, Bitcoin, Ethereum — xem trên kênh When Lambo Vova, rồi đọc lại số liệu ở đây. Trang không chạy quảng cáo bên ngoài; ô này quảng bá kênh của chính mình.</p>
+        <h2 class="section" id="promo-band-title">${vNow().title}</h2>
+        <p class="section-sub" id="promo-band-sub">Video dài nhận định thị trường mới nhất, xem trên kênh When Lambo Vova, rồi đọc lại số liệu ở đây. Trang không chạy quảng cáo bên ngoài; ô này quảng bá kênh của chính mình.</p>
         <a class="btn" href="${CHANNEL_URL}" target="_blank" rel="noopener"><img src="2-logo-whenlambo.png" alt="Logo When Lambo Vova" style="width:1.05em;height:1.05em;vertical-align:-0.18em;margin-right:.35em;border-radius:50%;object-fit:cover">Xem kênh When Lambo Vova</a>
       </div>
     </div>
@@ -999,10 +1047,8 @@ const PAGES = {
     <section class="blk">
       <p class="label">Mới đăng</p>
       <h2 class="section">Bài mới trên trang</h2>
-      <p class="section-sub">Mỗi bài kết lại bằng một điều đúc kết, kiểm chứng được trên chart.</p>
-      <div class="article-list">
-        <a class="article-item has-thumb" href="#/bai/nhan-dinh-24-11"><span class="idx">01</span><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Bitcoin_on_Laptop_Keyboard.jpg/1280px-Bitcoin_on_Laptop_Keyboard.jpg" alt="" loading="lazy"><span><span class="tag">Tin tức · Nhận định</span><h3>Nhận định sáng 24/11: Phố Wall bật mạnh, Bitcoin chưa theo kịp, VN-Index chờ dòng tiền</h3><p>Số liệu thật sáng thứ Hai: BTC quanh 60.900 USD sau đáy 55.130, RSI 19, khối ngoại bán ròng 3.300 tỷ tuần trước.</p></span></a>
-      </div>
+      <p class="section-sub">Video dài mới nhất trong ngày trên kênh, tự lấy từ nguồn video của kênh. Bài viết mới nhất nằm ở mục Tin tức mới nhất.</p>
+      <div class="article-list" id="home-latest"></div>
     </section>
     ${promoBandHTML()}`,
   "thi-truong": () => `
@@ -1360,3 +1406,4 @@ const wlvOldRenderFx=renderFx;renderFx=function(){wlvOldRenderFx();const fx=docu
 renderChart();renderGoldChart();renderFx();
 
 new MutationObserver(()=>{renderChart();renderGoldChart();const fx=document.getElementById("wlv-fx-chart");if(fx)wlvEmbedChart("wlv-fx-chart","OANDA:EURUSD","EUR/USD · OANDA. Đổi cặp tiền trực tiếp trong chart.");}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+loadVideos();
