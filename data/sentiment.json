@@ -14,5 +14,73 @@
  "flows": [
   "Khối ngoại HOSE, phiên 21/12: bán ròng gần 800 tỷ đồng, thanh khoản khớp lệnh hơn 9.600 tỷ đồng trên HOSE. Nguồn: DFF, VietnamPlus.",
   "Dòng tiền ETF Bitcoin: bản tin này không cập nhật số ETF trong ngày, nên không đưa con số cũ vào để tránh hiểu sai. Số ETF sẽ được cập nhật khi có bảng Farside của phiên mới nhất."
- ]
+ ],
+ "gauges": [
+  {
+   "id": "crypto",
+   "name": "Crypto",
+   "score": 10.0,
+   "label": "Sợ hãi tột độ",
+   "raw": "Chỉ số gốc 10/100",
+   "asof": "23/12/2026",
+   "cadence": "cập nhật mỗi ngày",
+   "source": "Alternative.me · Fear and Greed Index",
+   "url": "https://alternative.me/crypto/fear-and-greed-index/",
+   "auto": true,
+   "note": ""
+  },
+  {
+   "id": "us",
+   "name": "Chứng khoán Mỹ",
+   "score": 58.3,
+   "label": "Trung tính",
+   "raw": "VIX 17,35 · phân vị 58/100 của 3 năm",
+   "asof": "đóng cửa 22/12/2026",
+   "cadence": "cập nhật mỗi ngày",
+   "source": "CBOE · chỉ số biến động VIX",
+   "url": "https://www.cboe.com/tradable_products/vix/",
+   "auto": true,
+   "note": "Quy đổi: phân vị 3 năm của VIX, cùng thước đo với vàng và bạc."
+  },
+  {
+   "id": "vn",
+   "name": "Chứng khoán Việt Nam",
+   "score": 25.6,
+   "label": "Sợ hãi",
+   "raw": "25,6% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "asof": "23/12/2026",
+   "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
+   "source": "Tự tính từ giá đóng cửa HOSE",
+   "url": "https://www.hsx.vn/",
+   "auto": false,
+   "note": "Chỉ số tự tính từ giá đóng cửa HOSE, không phải chỉ số của tổ chức nào."
+  },
+  {
+   "id": "gold",
+   "name": "Vàng",
+   "score": 44.4,
+   "label": "Trung tính",
+   "raw": "Vị thế ròng 46,1% tổng hợp đồng mở · phân vị 44/100 của 3 năm",
+   "asof": "số 16/12/2026",
+   "cadence": "cập nhật mỗi tuần",
+   "source": "CFTC · Commitments of Traders, vàng COMEX",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+   "auto": true,
+   "note": "Vị thế đầu cơ ròng nói về vị thế của giới đầu cơ, không phải dự báo giá vàng tăng hay giảm."
+  },
+  {
+   "id": "silver",
+   "name": "Bạc",
+   "score": 3.1,
+   "label": "Sợ hãi tột độ",
+   "raw": "Vị thế ròng 12,0% tổng hợp đồng mở · phân vị 3/100 của 3 năm",
+   "asof": "số 16/12/2026",
+   "cadence": "cập nhật mỗi tuần",
+   "source": "CFTC · Commitments of Traders, bạc COMEX",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+   "auto": true,
+   "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
+  }
+ ],
+ "gauges_updated": "2026-12-23T03:27Z"
 }
