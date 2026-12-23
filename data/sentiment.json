@@ -1,8 +1,18 @@
 {
-"date_short":"24/11:",
-"fng_value":11,
-"fng_label":"Sợ hãi tột độ · số công bố ngày 23/11 UTC",
-"note":["Cập nhật sáng 24/11: Phố Wall hồi mạnh sau tin Jensen Huang trở lại Nvidia; Nasdaq đóng phiên Mỹ 23/11 tăng 6,51%. Bitcoin từng lên gần 64.500 USD rồi lùi về quanh 61.000 USD trong phiên, cho thấy crypto không đi cùng cổ phiếu ở mọi nhịp.","Fear & Greed từ alternative.me vẫn trả về 11/100, dấu thời gian ngày 23/11 UTC. Bản số ngày 24/11 chưa có ở lần kiểm sáng nay; không coi chỉ số cũ là dữ liệu vừa đo lại."],
-"flows":["ETF Bitcoin spot Mỹ, phiên 23/11: tạm tính -61,1 triệu USD theo bảng Farside lúc kiểm khoảng 06:18 ngày 24/11 giờ Việt Nam. IBIT cùng nhiều quỹ chưa báo số; không coi đây là tổng chốt. Phiên 20/11 đã đủ số: -669,2 triệu USD, trong đó IBIT -544,7 triệu USD.","Khối ngoại HOSE, phiên 23/11: bán ròng khoảng 419 tỷ đồng, trong khi VN-Index tăng 8,35 điểm lên 1.697,14. Nguồn: CafeF dẫn Vietcap; đối chiếu FireAnt."],
-"markets":["Chứng khoán Mỹ: VIX phiên 23/11 ở 26,62, giảm khoảng 25,8% theo CBOE qua Yahoo Finance. Lo ngại ngắn hạn hạ mạnh nhưng chưa có nghĩa mọi rủi ro đã hết.","Chứng khoán châu Á, phiên 23/11: KOSPI giảm 3,31%; ASX 200 giảm 0,26%, phiên giảm thứ 8 liên tiếp; Hang Seng giảm 0,12%. Đây là phiên đã đóng, chưa phải diễn biến phiên 24/11. Nguồn: CNBC, China Daily HK.","Chứng khoán VN, phiên 23/11: HOSE giao dịch gần 12.691 tỷ đồng, VN-Index hồi 0,49%. Thanh khoản còn dè dặt dù chỉ số ngắt 4 phiên giảm. Nguồn: CafeF, Thời báo Tài chính Việt Nam.","Vàng giao ngay: khoảng 3.629,60 USD/oz, dữ liệu gold-api.com lúc 06:17 ngày 24/11 giờ Việt Nam. Giá hồi sau đợt giảm mạnh, không phải cam kết xu hướng đã đổi.","Bạc giao ngay: khoảng 43,068 USD/oz, dữ liệu gold-api.com lúc 06:17 ngày 24/11 giờ Việt Nam. Đây là giá quốc tế, không thay niêm yết bạc vật chất trong nước.","Quản trị vốn là chén thánh duy nhất. Tâm lý thị trường chỉ là bối cảnh; volume vào lệnh phải dựa vào rủi ro tài khoản chịu được, không chạy theo sự hưng phấn hoặc sợ hãi."]
+ "date_short": "23/12:",
+ "fng_value": 10,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 23/12 UTC",
+ "note": [
+  "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 10 giờ 07 ngày 23/12 giờ Việt Nam: 10/100, mức sợ hãi tột độ, số công bố ngày 23/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
+  "Sáng 23/12, châu Á giao dịch trái chiều và thị trường đang chờ số PCE tháng 11 cùng GDP quý ba của Mỹ công bố lúc 20 giờ 30 tối nay giờ Việt Nam."
+ ],
+ "markets": [
+  "Chứng khoán Mỹ, phiên 22/12: Dow Jones giảm 0,04% xuống 49.781,23 điểm, Nasdaq Composite giảm 1,08% xuống 24.745,98 điểm, S&P 500 giảm 0,42% xuống 7.318,07 điểm, chấm dứt chuỗi bốn phiên tăng. VIX tăng 2,06% lên 17,35. Nguồn: Kaohoon dẫn dữ liệu thị trường.",
+  "Chứng khoán châu Á, phiên sáng 23/12 tính đến 9 giờ giờ Bangkok: Nikkei 225 giảm 0,61% xuống 60.643 điểm, Kospi tăng 1,32% lên 5.241,80 điểm, Hang Seng tăng 1,17% lên 22.491 điểm, Shanghai Composite giảm 0,14% xuống 3.598,04 điểm. Đây là phiên chưa đóng.",
+  "Chứng khoán Việt Nam, phiên đã đóng gần nhất 21/12: VN-Index giảm 24,67 điểm, tương đương 1,5%, xuống 1.618,66 điểm, phiên giảm thứ năm liên tiếp; khối ngoại bán ròng gần 800 tỷ đồng. Nguồn: VietnamPlus, DFF. Số phiên 22/12 chưa đối chiếu lại trong bản tin này."
+ ],
+ "flows": [
+  "Khối ngoại HOSE, phiên 21/12: bán ròng gần 800 tỷ đồng, thanh khoản khớp lệnh hơn 9.600 tỷ đồng trên HOSE. Nguồn: DFF, VietnamPlus.",
+  "Dòng tiền ETF Bitcoin: bản tin này không cập nhật số ETF trong ngày, nên không đưa con số cũ vào để tránh hiểu sai. Số ETF sẽ được cập nhật khi có bảng Farside của phiên mới nhất."
+ ]
 }
