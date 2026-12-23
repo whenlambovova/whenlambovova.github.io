@@ -1,0 +1,85 @@
+name: Cap nhat video dai moi nhat
+
+# Lay danh sach video THUONG (khong phai Short) tren kenh When Lambo Vova,
+# ghi ra long.json de khoi "Bai moi tren trang" va khoi quang ba doc dung
+# video nhan dinh dai, khong lay Short.
+#
+# Nguon: tab /videos cua kenh. YouTube chi liet ke video thuong o tab nay,
+# Short nam o tab /shorts rieng, nen khong phai doan theo tieu de.
+# Moi muc co them thoi luong that doc tu thuoc tinh hien thi cua YouTube.
+#
+# Chay 01:20 UTC (08:20 VN) va 07:20 UTC (14:20 VN, sau khi video ban tin 13:00 len song).
+
+on:
+  schedule:
+    - cron: "20 1 * * *"
+    - cron: "20 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch channel videos tab and write long.json
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime
+
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+          TAB = "https://www.youtube.com/@WhenLamboVova/videos"
+
+          req = urllib.request.Request(TAB, headers=UA)
+          html = urllib.request.urlopen(req, timeout=45).read().decode("utf-8", "ignore")
+          if '"richItemRenderer"' not in html:
+              raise SystemExit("trang kenh khong co danh sach video, khong ghi de")
+
+          items = []
+          seen = set()
+          for chunk in html.split('"richItemRenderer"')[1:]:
+              m = re.search(r'"contentId":"([A-Za-z0-9_-]{11})"', chunk)
+              if not m:
+                  continue
+              vid = m.group(1)
+              if vid in seen:
+                  continue
+              t = re.search(r'"title":\{"content":"([^"]{3,300})"', chunk)
+              if not t:
+                  continue
+              seen.add(vid)
+              d = re.search(r'"thumbnailBadgeViewModel":\{"text":"([0-9:]+)"', chunk)
+              items.append({
+                  "id": vid,
+                  "title": t.group(1),
+                  "duration": d.group(1) if d else "",
+                  "published": "",
+                  "url": "https://www.youtube.com/watch?v=" + vid,
+                  "thumb": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid,
+              })
+          if not items:
+              raise SystemExit("khong doc duoc video nao, khong ghi de")
+
+          data = {
+              "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": TAB,
+              "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
+              "videos": items[:12],
+          }
+          with open("long.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=1)
+          print("video thuong:", len(items), "| moi nhat:", items[0]["id"], items[0]["duration"], items[0]["title"][:60])
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- long.json; then
+            echo "khong doi"
+          else
+            git add long.json
+            git commit -m "cap nhat video dai moi nhat $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
