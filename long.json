@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-23T05:21:49Z",
+ "updated_at": "2026-12-23T07:40:11Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "SeyjH1QJR0Q",
+   "title": "Bản tin 23/12: Chứng Việt hồi một phiên, Coinbase báo động đỏ | When Lambo Vova",
+   "duration": "5:49",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=SeyjH1QJR0Q",
+   "thumb": "https://i.ytimg.com/vi/SeyjH1QJR0Q/hqdefault.jpg"
+  },
   {
    "id": "1_SoFoCuSRw",
    "title": "Đỏ từ Sài Gòn sang New York | và một cầu nối vừa bị rút | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=7PjhlZLz2B0",
    "thumb": "https://i.ytimg.com/vi/7PjhlZLz2B0/hqdefault.jpg"
-  },
-  {
-   "id": "QQqoyBBTgL4",
-   "title": "Bitcoin rớt 35% trong 1 tháng, Fed công bố 02:00 ngày 10/12: bạn kẹp hàng hay chưa vào hàng?",
-   "duration": "4:52",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=QQqoyBBTgL4",
-   "thumb": "https://i.ytimg.com/vi/QQqoyBBTgL4/hqdefault.jpg"
   }
  ]
 }
