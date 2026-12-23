@@ -4,6 +4,7 @@ const CHANNEL_URL = "https://www.youtube.com/@WhenLamboVova";
 const DAILY_VIEW_VIDEO = "https://youtu.be/lYPGX4-Kj48";
 
 const VIDEOS_JSON = "videos.json";
+const LONG_JSON = "long.json";
 let LATEST_VIDEO = null;
 const FALLBACK_VIDEO = { id: "lYPGX4-Kj48", url: DAILY_VIEW_VIDEO, title: "Video nhận định mới nhất trên kênh When Lambo Vova", published: "" };
 function vNow() { return LATEST_VIDEO || FALLBACK_VIDEO; }
@@ -17,11 +18,22 @@ function videoCardHTML() {
   const v = vNow();
   const when = vDateText(v);
   return `<a class="article-item has-thumb" href="${v.url}" target="_blank" rel="noopener"><span class="idx">01</span>`
-    + `<img class="thumb" src="${v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg")}" alt="Video nhận định mới nhất trên kênh When Lambo Vova" loading="lazy">`
+    + `<img class="thumb" src="${v.thumb || ("https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg")}" alt="Video dài nhận định mới nhất trên kênh When Lambo Vova" loading="lazy">`
     + `<span><span class="tag">Video · Nhận định</span><h3>${v.title}</h3>`
-    + `<p>${when ? ("Đăng ngày " + when + ". ") : ""}Video dài mới nhất trong ngày trên kênh When Lambo Vova, tự cập nhật từ nguồn video của kênh.</p></span></a>`;
+    + `<p>${when ? ("Đăng ngày " + when + ". ") : ""}${v.duration ? ("Video dài " + v.duration + ". ") : ""}Video nhận định thị trường mới nhất trên kênh When Lambo Vova, lấy từ danh sách video thường của kênh, không lấy Short.</p></span></a>`;
 }
 async function loadVideos() {
+  try {
+    const r = await fetch(LONG_JSON + "?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && Array.isArray(d.videos) && d.videos.length) {
+        LATEST_VIDEO = d.videos[0];
+        refreshVideoBlocks();
+        return;
+      }
+    }
+  } catch (e) {}
   try {
     const r = await fetch(VIDEOS_JSON + "?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" });
     if (!r.ok) return;
