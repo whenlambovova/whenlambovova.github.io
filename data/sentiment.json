@@ -58,10 +58,10 @@
   {
    "id": "gold",
    "name": "Vàng",
-   "score": 44.4,
+   "score": 43.1,
    "label": "Trung tính",
-   "raw": "Vị thế ròng 46,1% tổng hợp đồng mở · phân vị 44/100 của 3 năm",
-   "asof": "số 16/12/2026",
+   "raw": "Vị thế ròng 45,8% tổng hợp đồng mở · phân vị 43/100 của 3 năm",
+   "asof": "số 21/12/2026",
    "cadence": "cập nhật mỗi tuần",
    "source": "CFTC · Commitments of Traders, vàng COMEX",
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -71,10 +71,10 @@
   {
    "id": "silver",
    "name": "Bạc",
-   "score": 3.1,
+   "score": 1.9,
    "label": "Sợ hãi tột độ",
-   "raw": "Vị thế ròng 12,0% tổng hợp đồng mở · phân vị 3/100 của 3 năm",
-   "asof": "số 16/12/2026",
+   "raw": "Vị thế ròng 10,5% tổng hợp đồng mở · phân vị 2/100 của 3 năm",
+   "asof": "số 21/12/2026",
    "cadence": "cập nhật mỗi tuần",
    "source": "CFTC · Commitments of Traders, bạc COMEX",
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -82,5 +82,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-23T03:27Z"
+ "gauges_updated": "2026-12-24T01:15Z"
 }
