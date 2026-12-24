@@ -1,13 +1,21 @@
 {
- "updated_at": "2026-12-23T07:40:11Z",
+ "updated_at": "2026-12-24T07:30:49Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
   {
+   "id": "jtN9uCuRUiI",
+   "title": "Bản tin 24/12: Lạm phát lõi cao nhất 3 năm | VN-Index mất mốc 1.600 | When Lambo Vova",
+   "duration": "5:20",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=jtN9uCuRUiI",
+   "thumb": "https://i.ytimg.com/vi/jtN9uCuRUiI/hqdefault.jpg"
+  },
+  {
    "id": "SeyjH1QJR0Q",
    "title": "Bản tin 23/12: Chứng Việt hồi một phiên, Coinbase báo động đỏ | When Lambo Vova",
    "duration": "5:49",
-   "published": "2026-12-23T06:00:00Z",
+   "published": "",
    "url": "https://www.youtube.com/watch?v=SeyjH1QJR0Q",
    "thumb": "https://i.ytimg.com/vi/SeyjH1QJR0Q/hqdefault.jpg"
   },
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=GwDL2Rr3boY",
    "thumb": "https://i.ytimg.com/vi/GwDL2Rr3boY/hqdefault.jpg"
-  },
-  {
-   "id": "7PjhlZLz2B0",
-   "title": "Fed tăng lãi suất lần hai: vàng, dầu, Bitcoin cùng quay đầu",
-   "duration": "4:28",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=7PjhlZLz2B0",
-   "thumb": "https://i.ytimg.com/vi/7PjhlZLz2B0/hqdefault.jpg"
   }
  ]
 }
