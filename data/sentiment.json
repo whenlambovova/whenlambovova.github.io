@@ -32,10 +32,10 @@
   {
    "id": "us",
    "name": "Chứng khoán Mỹ",
-   "score": 58.3,
-   "label": "Trung tính",
-   "raw": "VIX 17,35 · phân vị 58/100 của 3 năm",
-   "asof": "đóng cửa 22/12/2026",
+   "score": 32.8,
+   "label": "Sợ hãi",
+   "raw": "VIX 15,68 · phân vị 33/100 của 3 năm",
+   "asof": "đóng cửa 23/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "CBOE · chỉ số biến động VIX",
    "url": "https://www.cboe.com/tradable_products/vix/",
@@ -45,9 +45,9 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 25.4,
-   "label": "Sợ hãi",
-   "raw": "25,4% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "score": 18.1,
+   "label": "Sợ hãi tột độ",
+   "raw": "18,1% số mã HOSE đóng cửa trên MA20 (437 mã)",
    "asof": "24/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
@@ -82,5 +82,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-24T01:21Z"
+ "gauges_updated": "2026-12-24T07:20Z"
 }
