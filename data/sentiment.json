@@ -1,7 +1,7 @@
 {
- "date_short": "24/12:",
- "fng_value": 13,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 24/12 UTC",
+ "date_short": "25/12:",
+ "fng_value": 15,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 25/12 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 10 giờ 07 ngày 23/12 giờ Việt Nam: 10/100, mức sợ hãi tột độ, số công bố ngày 23/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
   "Sáng 23/12, châu Á giao dịch trái chiều và thị trường đang chờ số PCE tháng 11 cùng GDP quý ba của Mỹ công bố lúc 20 giờ 30 tối nay giờ Việt Nam."
@@ -19,10 +19,10 @@
   {
    "id": "crypto",
    "name": "Crypto",
-   "score": 13.0,
+   "score": 15.0,
    "label": "Sợ hãi tột độ",
-   "raw": "Chỉ số gốc 13/100",
-   "asof": "24/12/2026",
+   "raw": "Chỉ số gốc 15/100",
+   "asof": "25/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -32,10 +32,10 @@
   {
    "id": "us",
    "name": "Chứng khoán Mỹ",
-   "score": 32.8,
+   "score": 20.5,
    "label": "Sợ hãi",
-   "raw": "VIX 15,68 · phân vị 33/100 của 3 năm",
-   "asof": "đóng cửa 23/12/2026",
+   "raw": "VIX 14,82 · phân vị 21/100 của 3 năm",
+   "asof": "đóng cửa 24/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "CBOE · chỉ số biến động VIX",
    "url": "https://www.cboe.com/tradable_products/vix/",
@@ -45,10 +45,10 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 18.1,
+   "score": 18.8,
    "label": "Sợ hãi tột độ",
-   "raw": "18,1% số mã HOSE đóng cửa trên MA20 (437 mã)",
-   "asof": "24/12/2026",
+   "raw": "18,8% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "asof": "25/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
    "url": "https://www.hsx.vn/",
@@ -82,5 +82,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-24T07:20Z"
+ "gauges_updated": "2026-12-25T03:12Z"
 }
