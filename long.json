@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-24T14:52:28Z",
+ "updated_at": "2026-12-25T07:45:12Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "aHR1pH27WWk",
+   "title": "Bản tin 25/12: Bitcoin về sát 49.000, VN-Index thủng 1.580 | When Lambo Vova",
+   "duration": "5:24",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=aHR1pH27WWk",
+   "thumb": "https://i.ytimg.com/vi/aHR1pH27WWk/hqdefault.jpg"
+  },
   {
    "id": "jtN9uCuRUiI",
    "title": "Bản tin 24/12: Lạm phát lõi cao nhất 3 năm | VN-Index mất mốc 1.600 | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=YB2bf2zMDgs",
    "thumb": "https://i.ytimg.com/vi/YB2bf2zMDgs/hqdefault.jpg"
-  },
-  {
-   "id": "GwDL2Rr3boY",
-   "title": "Lạm phát Mỹ hạ nhiệt, Phố Wall vẫn mất gần 3%: tiền đang chạy đi đâu?",
-   "duration": "5:06",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=GwDL2Rr3boY",
-   "thumb": "https://i.ytimg.com/vi/GwDL2Rr3boY/hqdefault.jpg"
   }
  ]
 }
