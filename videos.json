@@ -1,8 +1,50 @@
 {
- "updated_at": "2026-12-24T14:51:26Z",
+ "updated_at": "2026-12-25T14:46:56Z",
  "source": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjvHds99FOnlUJsVYAFIqVw",
  "channel": "https://www.youtube.com/@WhenLamboVova",
  "videos": [
+  {
+   "id": "aHR1pH27WWk",
+   "title": "Bản tin 25/12: Bitcoin về sát 49.000, VN-Index thủng 1.580",
+   "published": "2026-12-25T06:00:14+00:00",
+   "url": "https://www.youtube.com/watch?v=aHR1pH27WWk",
+   "thumb": "https://i.ytimg.com/vi/aHR1pH27WWk/hqdefault.jpg"
+  },
+  {
+   "id": "32kdpIiQ2UM",
+   "title": "Ví chưa mất tiền, nhưng tên bạn đã bị lộ",
+   "published": "2026-12-25T05:00:38+00:00",
+   "url": "https://www.youtube.com/watch?v=32kdpIiQ2UM",
+   "thumb": "https://i.ytimg.com/vi/32kdpIiQ2UM/hqdefault.jpg"
+  },
+  {
+   "id": "OBLOztef_hY",
+   "title": "Rút được rồi, nhưng kiểm ba thứ này trước",
+   "published": "2026-12-25T04:00:32+00:00",
+   "url": "https://www.youtube.com/watch?v=OBLOztef_hY",
+   "thumb": "https://i.ytimg.com/vi/OBLOztef_hY/hqdefault.jpg"
+  },
+  {
+   "id": "jjOHaixJkiw",
+   "title": "6 tỷ token XCN bị tấn công | Dự án chặn được 99,85%",
+   "published": "2026-12-25T03:00:01+00:00",
+   "url": "https://www.youtube.com/watch?v=jjOHaixJkiw",
+   "thumb": "https://i.ytimg.com/vi/jjOHaixJkiw/hqdefault.jpg"
+  },
+  {
+   "id": "8hooH-1nuXc",
+   "title": "Ví vẫn đang bị rút | Vì bạn chưa thu hồi approve",
+   "published": "2026-12-25T02:00:15+00:00",
+   "url": "https://www.youtube.com/watch?v=8hooH-1nuXc",
+   "thumb": "https://i.ytimg.com/vi/8hooH-1nuXc/hqdefault.jpg"
+  },
+  {
+   "id": "GaRLwJB499Q",
+   "title": "Lạm phát lõi Mỹ cao nhất 3 năm | Bitcoin phản ứng ra sao?",
+   "published": "2026-12-25T01:00:25+00:00",
+   "url": "https://www.youtube.com/watch?v=GaRLwJB499Q",
+   "thumb": "https://i.ytimg.com/vi/GaRLwJB499Q/hqdefault.jpg"
+  },
   {
    "id": "jtN9uCuRUiI",
    "title": "Bản tin 24/12: Lạm phát lõi cao nhất 3 năm | VN-Index mất mốc 1.600",
@@ -44,48 +86,6 @@
    "published": "2026-12-24T01:00:14+00:00",
    "url": "https://www.youtube.com/watch?v=uirZ_5WqHK0",
    "thumb": "https://i.ytimg.com/vi/uirZ_5WqHK0/hqdefault.jpg"
-  },
-  {
-   "id": "SeyjH1QJR0Q",
-   "title": "Bản tin 23/12: Chứng Việt hồi một phiên, Coinbase báo động đỏ",
-   "published": "2026-12-23T06:00:34+00:00",
-   "url": "https://www.youtube.com/watch?v=SeyjH1QJR0Q",
-   "thumb": "https://i.ytimg.com/vi/SeyjH1QJR0Q/hqdefault.jpg"
-  },
-  {
-   "id": "KfJKKqK4g60",
-   "title": "DexFi: hai ví quản trị bị chiếm | 856 ETH đã bị lần theo",
-   "published": "2026-12-23T05:00:17+00:00",
-   "url": "https://www.youtube.com/watch?v=KfJKKqK4g60",
-   "thumb": "https://i.ytimg.com/vi/KfJKKqK4g60/hqdefault.jpg"
-  },
-  {
-   "id": "kNN0PS29C-8",
-   "title": "AI kiểm toán thấy lỗi | vẫn để mất 23 triệu TLOS",
-   "published": "2026-12-23T04:00:01+00:00",
-   "url": "https://www.youtube.com/watch?v=kNN0PS29C-8",
-   "thumb": "https://i.ytimg.com/vi/kNN0PS29C-8/hqdefault.jpg"
-  },
-  {
-   "id": "EcWpoi3Yxs4",
-   "title": "Dừng hẳn trước 31/12 | có vị thế không rút ra được",
-   "published": "2026-12-23T03:00:15+00:00",
-   "url": "https://www.youtube.com/watch?v=EcWpoi3Yxs4",
-   "thumb": "https://i.ytimg.com/vi/EcWpoi3Yxs4/hqdefault.jpg"
-  },
-  {
-   "id": "CxhipmsUGrk",
-   "title": "Đăng nhập lại được | nhưng đừng nạp vào địa chỉ cũ",
-   "published": "2026-12-23T02:00:28+00:00",
-   "url": "https://www.youtube.com/watch?v=CxhipmsUGrk",
-   "thumb": "https://i.ytimg.com/vi/CxhipmsUGrk/hqdefault.jpg"
-  },
-  {
-   "id": "wxexBn9t-tQ",
-   "title": "Sàn Mỹ báo động đỏ | chuyển cả tỷ đô sang ví mới",
-   "published": "2026-12-23T01:00:22+00:00",
-   "url": "https://www.youtube.com/watch?v=wxexBn9t-tQ",
-   "thumb": "https://i.ytimg.com/vi/wxexBn9t-tQ/hqdefault.jpg"
   }
  ]
 }
