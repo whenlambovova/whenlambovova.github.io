@@ -1375,7 +1375,7 @@ function route() {
   }
   if (hash.startsWith("bai/")) {
     const key = hash.slice(4);
-    if (ARTICLES[key]) { app.innerHTML = articleHTML(key); page = hash.startsWith("bai/nhan-dinh") ? "tin-tuc" : (["flash-crash-2020","ftx-2022","btc-2021-05","luna-2022"].includes(key) ? "bai-hoc" : "kien-thuc"); document.body.dataset.page = page; window.scrollTo(0, 0); setActive(page); currentRoute = page; return; }
+    if (ARTICLES[key]) { app.innerHTML = articleHTML(key); page = hash.startsWith("bai/nhan-dinh") ? "tin-tuc" : (["flash-crash-2020","ftx-2022","btc-2021-05","luna-2022","liquidation-2025-10"].includes(key) ? "bai-hoc" : "kien-thuc"); document.body.dataset.page = page; window.scrollTo(0, 0); setActive(page); currentRoute = page; return; }
   }
   if (PAGES[hash]) page = hash;
   document.body.dataset.page = page;
