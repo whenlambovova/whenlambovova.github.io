@@ -1,8 +1,50 @@
 {
- "updated_at": "2026-12-25T14:46:56Z",
+ "updated_at": "2026-12-26T14:11:46Z",
  "source": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjvHds99FOnlUJsVYAFIqVw",
  "channel": "https://www.youtube.com/@WhenLamboVova",
  "videos": [
+  {
+   "id": "scYwUwANYgM",
+   "title": "Bản tin 26/12: Coinbase bị lấy tiền qua lỗi nạp, VN-Index hồi 2 điểm",
+   "published": "2026-12-26T06:00:05+00:00",
+   "url": "https://www.youtube.com/watch?v=scYwUwANYgM",
+   "thumb": "https://i.ytimg.com/vi/scYwUwANYgM/hqdefault.jpg"
+  },
+  {
+   "id": "cbSJbH4mLAI",
+   "title": "Vàng lên, dầu xuống | trong phiên gần như không ai giao dịch",
+   "published": "2026-12-26T05:00:12+00:00",
+   "url": "https://www.youtube.com/watch?v=cbSJbH4mLAI",
+   "thumb": "https://i.ytimg.com/vi/cbSJbH4mLAI/hqdefault.jpg"
+  },
+  {
+   "id": "x3CSrKYCHYE",
+   "title": "Hồi 2 điểm nhưng tiền không vào | đừng đọc thành đảo chiều",
+   "published": "2026-12-26T04:00:31+00:00",
+   "url": "https://www.youtube.com/watch?v=x3CSrKYCHYE",
+   "thumb": "https://i.ytimg.com/vi/x3CSrKYCHYE/hqdefault.jpg"
+  },
+  {
+   "id": "uuu2Kd2C-ho",
+   "title": "Thanh khoản mỏng | giá nào cũng dễ bị đẩy",
+   "published": "2026-12-26T03:00:38+00:00",
+   "url": "https://www.youtube.com/watch?v=uuu2Kd2C-ho",
+   "thumb": "https://i.ytimg.com/vi/uuu2Kd2C-ho/hqdefault.jpg"
+  },
+  {
+   "id": "wMdQ19_ApPo",
+   "title": "Ví Pala đang bị rút | huỷ listing không cứu được",
+   "published": "2026-12-26T02:00:24+00:00",
+   "url": "https://www.youtube.com/watch?v=wMdQ19_ApPo",
+   "thumb": "https://i.ytimg.com/vi/wMdQ19_ApPo/hqdefault.jpg"
+  },
+  {
+   "id": "gezXcwmrz4o",
+   "title": "Sàn lớn nhất nước Mỹ bị lấy tiền | nhưng không phải tiền của bạn",
+   "published": "2026-12-26T01:00:09+00:00",
+   "url": "https://www.youtube.com/watch?v=gezXcwmrz4o",
+   "thumb": "https://i.ytimg.com/vi/gezXcwmrz4o/hqdefault.jpg"
+  },
   {
    "id": "aHR1pH27WWk",
    "title": "Bản tin 25/12: Bitcoin về sát 49.000, VN-Index thủng 1.580",
@@ -44,48 +86,6 @@
    "published": "2026-12-25T01:00:25+00:00",
    "url": "https://www.youtube.com/watch?v=GaRLwJB499Q",
    "thumb": "https://i.ytimg.com/vi/GaRLwJB499Q/hqdefault.jpg"
-  },
-  {
-   "id": "jtN9uCuRUiI",
-   "title": "Bản tin 24/12: Lạm phát lõi cao nhất 3 năm | VN-Index mất mốc 1.600",
-   "published": "2026-12-24T06:00:11+00:00",
-   "url": "https://www.youtube.com/watch?v=jtN9uCuRUiI",
-   "thumb": "https://i.ytimg.com/vi/jtN9uCuRUiI/hqdefault.jpg"
-  },
-  {
-   "id": "EyGokSwDn7U",
-   "title": "Sàn mất 119.756 bitcoin | khách bị trừ tiền ngay trong đêm",
-   "published": "2026-12-24T05:00:27+00:00",
-   "url": "https://www.youtube.com/watch?v=EyGokSwDn7U",
-   "thumb": "https://i.ytimg.com/vi/EyGokSwDn7U/hqdefault.jpg"
-  },
-  {
-   "id": "OCNsmpPo4Sc",
-   "title": "Một tài khoản giấu | ngân hàng 233 năm bán giá 1 bảng",
-   "published": "2026-12-24T04:00:22+00:00",
-   "url": "https://www.youtube.com/watch?v=OCNsmpPo4Sc",
-   "thumb": "https://i.ytimg.com/vi/OCNsmpPo4Sc/hqdefault.jpg"
-  },
-  {
-   "id": "TkIYrUHyldI",
-   "title": "Chia lệnh để né chốt chặn | cũng là một cách tự lừa",
-   "published": "2026-12-24T03:00:39+00:00",
-   "url": "https://www.youtube.com/watch?v=TkIYrUHyldI",
-   "thumb": "https://i.ytimg.com/vi/TkIYrUHyldI/hqdefault.jpg"
-  },
-  {
-   "id": "AoX5yWPpIwo",
-   "title": "Có 1 triệu đòi 10 triệu | lòng tham không có nút dừng",
-   "published": "2026-12-24T02:00:03+00:00",
-   "url": "https://www.youtube.com/watch?v=AoX5yWPpIwo",
-   "thumb": "https://i.ytimg.com/vi/AoX5yWPpIwo/hqdefault.jpg"
-  },
-  {
-   "id": "uirZ_5WqHK0",
-   "title": "Paribu mở rút từng bước | Bitcoin, Aptos, Sui trước tiên",
-   "published": "2026-12-24T01:00:14+00:00",
-   "url": "https://www.youtube.com/watch?v=uirZ_5WqHK0",
-   "thumb": "https://i.ytimg.com/vi/uirZ_5WqHK0/hqdefault.jpg"
   }
  ]
 }
