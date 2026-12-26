@@ -1,7 +1,7 @@
 {
  "date_short": "26/12:",
  "fng_value": 15,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 25/12 UTC",
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 26/12 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 9 giờ 45 ngày 26/12 giờ Việt Nam: 15/100, mức sợ hãi tột độ, số công bố ngày 26/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
   "Hôm nay thứ Bảy, chứng khoán Việt Nam và chứng khoán Mỹ đều nghỉ. Phiên gần nhất của Việt Nam là 25/12, của Mỹ là 24/12 (phiên bán ngày trước Giáng sinh). Số trong mục thị trường là số của hai phiên đó và của cả tuần."
@@ -46,9 +46,9 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 20.4,
-   "label": "Sợ hãi",
-   "raw": "20,4% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "score": 19.7,
+   "label": "Sợ hãi tột độ",
+   "raw": "19,7% số mã HOSE đóng cửa trên MA20 (437 mã)",
    "asof": "25/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
@@ -83,5 +83,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-26T02:45Z"
+ "gauges_updated": "2026-12-26T07:11Z"
 }
