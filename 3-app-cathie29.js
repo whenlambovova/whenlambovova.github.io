@@ -578,6 +578,14 @@ function drawFullChart(klineData, klineError, areaId, cvId, rcId, factsId) {
 }
 
 /* ---------- Page fragments ---------- */
+function fmtAsof(ts) {
+  if (!ts) return "—";
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return "—";
+  const v = new Date(d.getTime() + 7 * 3600 * 1000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(v.getUTCHours())}:${p(v.getUTCMinutes())} ngày ${p(v.getUTCDate())}/${p(v.getUTCMonth() + 1)}`;
+}
 function marketTableHTML(limit) {
   if (tickerError) return '<div class="note">Chưa tải được giá trực tiếp (nguồn công khai giới hạn lượt gọi). Trang tự thử lại sau ít phút và hiển thị số liệu gần nhất đã lưu nếu có.</div>';
   if (!tickers.length) return '<p class="muted">Đang tải giá trực tiếp…</p>';
@@ -588,7 +596,7 @@ function marketTableHTML(limit) {
     return `<tr><td class="pair">${s.pair}<small>${s.name}</small></td><td class="num">${fmtPrice(t.price)} $</td><td class="num ${cls}">${sign}${fmt(t.changePct)}%</td></tr>`;
   }).join("");
   return `<table class="price"><thead><tr><th>Cặp</th><th class="num">Giá</th><th class="num">24 giờ</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="table-note">Nguồn: dữ liệu giá công khai, cập nhật lúc ${lastUpdate ? lastUpdate.toLocaleTimeString("vi-VN") : "—"}. Tự tải lại mỗi 90 giây (tối đa 30 phút nếu dùng bản ghi của máy chủ). Tất cả cặp quy về …/USD. PAXG là vàng token hóa, chỉ tham khảo, không thay giá vàng thế giới hay SJC.</p>`;
+  <p class="table-note">Nguồn: giá công khai, cập nhật lúc ${lastUpdate ? fmtAsof(lastUpdate) : "—"}. Khi trang đang mở, giá crypto tự tải lại mỗi 90 giây. Nếu nguồn trực tiếp bị chặn, trang dùng bản ghi lưu trên máy chủ, và mốc thời gian ghi ở trên là mốc thật của lần cập nhật gần nhất, có thể chậm vài giờ. Tất cả cặp quy về …/USD. PAXG là vàng token hóa, chỉ tham khảo, không thay giá vàng thế giới hay SJC.</p>`;
 }
 
 function barsHTML() {
@@ -881,7 +889,7 @@ const ARTICLES = {"rsi-qua-ban-khong-co-nghia-la-phai-mua":{"image": "kienthuc-r
   },
   "liquidation-2025-10": {
     image: "baihoc-1010-2025.png", credit: "Dữ liệu giá BTC-USD của Yahoo Finance, When Lambo Vova dựng biểu đồ", creditlabel: "When Lambo Vova / Yahoo Finance", captext: "Bitcoin theo giờ, 5/10 đến 20/10/2025. Đường đỏ là lúc ông Trump đăng bài thuế quan.",
-    tag: "Bài học quá khứ", date: "Ngày 24 tháng 12 năm 2026", title: "10/10/2025: đêm hơn 19 tỷ USD bị xoá sổ trong vài giờ",
+    tag: "Bài học quá khứ", date: "Ngày 26 tháng 12 năm 2026", title: "10/10/2025: đêm hơn 19 tỷ USD bị xoá sổ trong vài giờ",
     intro: "Tối 10/10/2025, chỉ một bài đăng trên mạng xã hội, thị trường crypto mất hơn 19 tỷ USD tiền đòn bẩy trong chưa đầy một ngày. Đây là cú thanh lý lớn nhất trong lịch sử crypto.",
     body: `
       <p>Có những đêm mà người ta mở app lúc ba giờ sáng và không hiểu chuyện gì vừa xảy ra. Đêm 10/10/2025 là một đêm như vậy.</p>
