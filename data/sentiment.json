@@ -1,7 +1,7 @@
 {
  "date_short": "27/12:",
- "fng_value": 15,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 26/12 UTC",
+ "fng_value": 16,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 27/12 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 9 giờ 45 ngày 26/12 giờ Việt Nam: 15/100, mức sợ hãi tột độ, số công bố ngày 26/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
   "Hôm nay Chủ nhật 27/12, chứng khoán Việt Nam và chứng khoán Mỹ vẫn nghỉ. Mỹ mở lại phiên ngày 28/12, và từ 28/12 nhóm cổ phiếu HNX cũng giao dịch lại trên HoSE. Phiên gần nhất của Việt Nam là 25/12, của Mỹ là 24/12 (phiên bán ngày trước Giáng sinh). Số trong mục thị trường là số của hai phiên đó và của cả tuần."
@@ -20,10 +20,10 @@
   {
    "id": "crypto",
    "name": "Crypto",
-   "score": 15.0,
+   "score": 16.0,
    "label": "Sợ hãi tột độ",
-   "raw": "Chỉ số gốc 15/100",
-   "asof": "26/12/2026",
+   "raw": "Chỉ số gốc 16/100",
+   "asof": "27/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -83,5 +83,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-26T07:11Z"
+ "gauges_updated": "2026-12-27T02:58Z"
 }
