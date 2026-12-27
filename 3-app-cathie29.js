@@ -881,7 +881,7 @@ const ARTICLES = {"rsi-qua-ban-khong-co-nghia-la-phai-mua":{"image": "kienthuc-r
   },
   "liquidation-2025-10": {
     image: "baihoc-1010-2025.png", credit: "Dữ liệu giá BTC-USD của Yahoo Finance, When Lambo Vova dựng biểu đồ", creditlabel: "When Lambo Vova / Yahoo Finance", captext: "Bitcoin theo giờ, 5/10 đến 20/10/2025. Đường đỏ là lúc ông Trump đăng bài thuế quan.",
-    tag: "Bài học quá khứ", date: "Ngày 26 tháng 12 năm 2026", title: "10/10/2025: đêm hơn 19 tỷ USD bị xoá sổ trong vài giờ",
+    tag: "Bài học quá khứ", date: "Ngày 24 tháng 12 năm 2026", title: "10/10/2025: đêm hơn 19 tỷ USD bị xoá sổ trong vài giờ",
     intro: "Tối 10/10/2025, chỉ một bài đăng trên mạng xã hội, thị trường crypto mất hơn 19 tỷ USD tiền đòn bẩy trong chưa đầy một ngày. Đây là cú thanh lý lớn nhất trong lịch sử crypto.",
     body: `
       <p>Có những đêm mà người ta mở app lúc ba giờ sáng và không hiểu chuyện gì vừa xảy ra. Đêm 10/10/2025 là một đêm như vậy.</p>
