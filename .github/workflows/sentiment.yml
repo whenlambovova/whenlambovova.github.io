@@ -8,11 +8,12 @@ name: Cap nhat tam ly thi truong
 #   bac     - nhu vang
 # Chi ghi lai phan so lieu (gauges, date_short, fng_value, fng_label).
 # Phan binh luan note / markets / flows do nguoi viet giu nguyen, khong bi ghi de.
-# Chay 01:05 UTC (08:05 gio Viet Nam), co the bam chay tay.
+# Chay 00:30 UTC (07:30 gio Viet Nam), sau khi alternative.me cong bo so moi luc 00:00 UTC.
+# GitHub co the xep hang tre vai gio, nen bai 09:00 van phai kiem lai va chay tay neu so chua dung ngay.
 
 on:
   schedule:
-    - cron: "5 1 * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:

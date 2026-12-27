@@ -68,8 +68,10 @@ jobs:
                 brent: yh('/tmp/brent.json', old.macro && old.macro.brent)
               }
             };
-            fs.writeFileSync('data/live.json', JSON.stringify(out));
-            if (rssItems.length) fs.writeFileSync('data/news.json', JSON.stringify({ at: Date.now(), items: rssItems.slice(0, 24) }));
+            const samePayload = (a, b) => { const s = (o) => { const c = JSON.parse(JSON.stringify(o || {})); delete c.at; return JSON.stringify(c); }; return s(a) === s(b); };
+            if (samePayload(out, old)) { if (old && old.at) out.at = old.at; console.log('gia khong doi, giu nguyen moc cu'); }
+            else fs.writeFileSync('data/live.json', JSON.stringify(out));
+            if (rssItems.length) { const prevNews = rd('data/news.json'); const nextNews = rssItems.slice(0, 24); const sameNews = prevNews && JSON.stringify(prevNews.items || []) === JSON.stringify(nextNews); fs.writeFileSync('data/news.json', JSON.stringify(sameNews && prevNews.at ? prevNews : { at: Date.now(), items: nextNews })); }
           "
       - name: Dich tin
         run: |
@@ -161,7 +163,7 @@ jobs:
             }
             console.log('rewritten', all.filter((x) => x.rw).length);
             fs.mkdirSync('data', { recursive: true });
-            if (all.length) fs.writeFileSync('data/news.json', JSON.stringify({ at: Date.now(), items: all }));
+            if (all.length) { let prevNews2 = {}; try { prevNews2 = JSON.parse(fs.readFileSync('data/news.json', 'utf8')); } catch (e) {} const sameNews2 = prevNews2 && JSON.stringify(prevNews2.items || []) === JSON.stringify(all); fs.writeFileSync('data/news.json', JSON.stringify(sameNews2 && prevNews2.at ? prevNews2 : { at: Date.now(), items: all })); }
             console.log('items', all.length, 'translated now', n);
           })();
           JS
