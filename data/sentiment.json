@@ -3,18 +3,18 @@
  "fng_value": 13,
  "fng_label": "Sợ hãi tột độ · số công bố ngày 28/12 UTC",
  "note": [
-  "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 10 giờ ngày 27/12 giờ Việt Nam: 16/100, mức sợ hãi tột độ, số công bố ngày 27/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
-  "Hôm nay Chủ nhật 27/12, chứng khoán Việt Nam và chứng khoán Mỹ nghỉ. Từ thứ Hai 28/12, Mỹ mở lại phiên và gần 300 mã niêm yết trên HNX cũng bắt đầu giao dịch tại HoSE với biên độ 7 phần trăm."
+  "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 10 giờ ngày 28/12 giờ Việt Nam: 13/100, mức sợ hãi tột độ, số công bố ngày 28/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
+  "Hôm nay thứ Hai 28/12, chứng khoán Việt Nam và Mỹ mở lại phiên. Đây cũng là phiên đầu tiên gần 300 mã niêm yết trên HNX giao dịch tại HoSE với biên độ 7 phần trăm. Số đồng hồ Việt Nam tính trên giá đóng cửa HOSE của phiên hôm nay."
  ],
  "markets": [
-  "Chứng khoán Việt Nam, tuần 21 đến 25/12: VN-Index giảm 70,19 điểm, tương đương 4,27 phần trăm, về 1.573,14 điểm. Thanh khoản HOSE cả tuần 66.234,2 tỷ đồng, giảm 2 phần trăm so tuần trước. Nguồn: Nhân Dân, Vietstock.",
-  "Chứng khoán Mỹ, phiên 24/12: S&P 500 tăng 0,7 phần trăm trong phiên bán ngày, kết thúc tuần tăng thứ hai liên tiếp. VIX đóng cửa 14,82. Thị trường nghỉ ngày 25/12 và mở lại phiên 28/12. Nguồn: AP, CBOE.",
-  "Chứng khoán châu Á nghỉ lễ Giáng sinh 25/12. Việc đáng chú ý nhất tuần tới là gần 300 mã niêm yết trên HNX chuyển sang giao dịch tại HoSE từ 28/12, biên độ giảm từ 10 phần trăm xuống 7 phần trăm. Nguồn: Tuổi Trẻ, HoSE."
+  "Chứng khoán Việt Nam: VN-Index đóng tuần trước ở 1.573,14 điểm, giảm 70,19 điểm tương đương 4,27 phần trăm trong tuần 21 đến 25/12. Thanh khoản HOSE cả tuần 66.234,2 tỷ đồng. Nguồn: Nhân Dân, Vietstock.",
+  "Chứng khoán Mỹ: phiên gần nhất 24/12, S&P 500 tăng 0,7 phần trăm trong phiên bán ngày. Thị trường nghỉ 25/12 và mở lại phiên 28/12. VIX đóng cửa 14,82. Nguồn: AP, CBOE.",
+  "Chứng khoán châu Á mở cửa 28/12 trong sắc đỏ: Nikkei 225 giảm 0,24 phần trăm về 60.102,01 điểm, Kospi giảm 1,40 phần trăm về 5.173,20 điểm. Nguồn: Kabutan, Ngân hàng Tin tức."
  ],
  "flows": [
   "Khối ngoại trên HOSE, tuần 21 đến 25/12: bán ròng 966,1 tỷ đồng. Nguồn: Nhân Dân.",
-  "Lãi suất huy động ngày 26/12: 15 ngân hàng niêm yết 4,75 phần trăm một năm cho kỳ hạn 3 tháng, cao nhất 7,1 phần trăm ở kỳ hạn 18 tháng. Tiền gửi đang cạnh tranh trực tiếp với cổ phiếu. Nguồn: Doanh nhân và Pháp luật.",
-  "Dòng tiền ETF Bitcoin: phiên Mỹ nghỉ lễ nên không có số mới, bản tin không đưa lại số cũ để tránh hiểu sai."
+  "Ngân hàng Nhà nước bơm ròng 36.555,48 tỷ đồng qua thị trường mở trong tuần 21 đến 25/12, sau 3 tuần hút ròng liên tiếp. Nguồn: Thời báo Tài chính Việt Nam.",
+  "Dòng tiền ETF Bitcoin: bản tin không cập nhật số ETF trong ngày, không đưa số cũ vào để tránh hiểu sai."
  ],
  "gauges": [
   {
