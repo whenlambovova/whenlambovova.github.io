@@ -6,6 +6,7 @@ name: Cap nhat tam ly thi truong
 #   Viet Nam- tu tinh do rong HOSE: % so ma dong cua tren MA20 (hang ngay)
 #   vang    - CFTC Commitments of Traders, vi the rong dau co / tong hop dong mo, phan vi 3 nam (hang tuan)
 #   bac     - nhu vang
+#   dau     - CFTC COT, dau WTI NYMEX, vi the rong dau co / tong hop dong mo, phan vi 3 nam (hang tuan)
 # Chi ghi lai phan so lieu (gauges, date_short, fng_value, fng_label).
 # Phan binh luan note / markets / flows do nguoi viet giu nguyen, khong bi ghi de.
 # Chay 00:30 UTC (07:30 gio Viet Nam), sau khi alternative.me cong bo so moi luc 00:00 UTC.
@@ -24,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch 5 sentiment sources and update data/sentiment.json
+      - name: Fetch 6 sentiment sources and update data/sentiment.json
         run: |
           python3 - <<'PY'
           import json, urllib.request, datetime, csv, io, statistics, traceback
@@ -130,12 +131,14 @@ jobs:
           except Exception:
               traceback.print_exc()
 
-          # 4 + 5. vang, bac: CFTC COT -------------------------------------
+          # 4 + 5 + 6. vang, bac, dau: CFTC COT -------------------------------------
           metals = [
               ("gold", "088691", "Vàng", "vàng COMEX",
                "Vị thế đầu cơ ròng nói về vị thế của giới đầu cơ, không phải dự báo giá vàng tăng hay giảm."),
               ("silver", "084691", "Bạc", "bạc COMEX",
                "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."),
+              ("oil", "067651", "Dầu", "dầu WTI, NYMEX",
+               "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."),
           ]
           for gid, code, name, contract, note in metals:
               try:
@@ -168,7 +171,7 @@ jobs:
               except Exception:
                   traceback.print_exc()
 
-          order = ["crypto", "us", "vn", "gold", "silver"]
+          order = ["crypto", "us", "vn", "gold", "silver", "oil"]
           merged = []
           for gid in order:
               if gid in new:
