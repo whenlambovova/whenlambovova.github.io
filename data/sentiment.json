@@ -1,7 +1,7 @@
 {
- "date_short": "27/12:",
- "fng_value": 16,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 27/12 UTC",
+ "date_short": "28/12:",
+ "fng_value": 13,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 28/12 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me lúc 10 giờ ngày 27/12 giờ Việt Nam: 16/100, mức sợ hãi tột độ, số công bố ngày 27/12 UTC. Đây là số mới nhất, không phải số cũ lấy lại.",
   "Hôm nay Chủ nhật 27/12, chứng khoán Việt Nam và chứng khoán Mỹ nghỉ. Từ thứ Hai 28/12, Mỹ mở lại phiên và gần 300 mã niêm yết trên HNX cũng bắt đầu giao dịch tại HoSE với biên độ 7 phần trăm."
@@ -20,10 +20,10 @@
   {
    "id": "crypto",
    "name": "Crypto",
-   "score": 15.0,
+   "score": 13.0,
    "label": "Sợ hãi tột độ",
-   "raw": "Chỉ số gốc 15/100",
-   "asof": "26/12/2026",
+   "raw": "Chỉ số gốc 13/100",
+   "asof": "28/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -46,10 +46,10 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 19.7,
-   "label": "Sợ hãi tột độ",
-   "raw": "19,7% số mã HOSE đóng cửa trên MA20 (437 mã)",
-   "asof": "25/12/2026",
+   "score": 22.7,
+   "label": "Sợ hãi",
+   "raw": "22,7% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "asof": "28/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
    "url": "https://www.hsx.vn/",
@@ -83,5 +83,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-26T07:11Z"
+ "gauges_updated": "2026-12-28T02:40Z"
 }
