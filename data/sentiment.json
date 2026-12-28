@@ -81,6 +81,19 @@
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "auto": true,
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá bạc tăng hay giảm."
+  },
+  {
+   "id": "oil",
+   "name": "Dầu",
+   "score": 1.2,
+   "label": "Sợ hãi tột độ",
+   "raw": "Vị thế ròng 1,6% tổng hợp đồng mở · phân vị 1/100 của 3 năm",
+   "asof": "số 21/12/2026",
+   "cadence": "cập nhật mỗi tuần",
+   "source": "CFTC · Commitments of Traders, dầu WTI, NYMEX",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+   "auto": true,
+   "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."
   }
  ],
  "gauges_updated": "2026-12-28T07:03Z"
