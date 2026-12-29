@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-28T17:52:43Z",
+ "updated_at": "2026-12-29T08:22:17Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "acnvkgvjNII",
+   "title": "Bản tin 29/12: Mỹ không kích Cuba | chứng Mỹ, crypto, chứng Việt | When Lambo Vova",
+   "duration": "5:16",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=acnvkgvjNII",
+   "thumb": "https://i.ytimg.com/vi/acnvkgvjNII/hqdefault.jpg"
+  },
   {
    "id": "wF-0e5fDKzk",
    "title": "Bản tin 28/12: Gần 300 mã HNX sang HOSE | biên độ 7% | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=b66Zml8iGAQ",
    "thumb": "https://i.ytimg.com/vi/b66Zml8iGAQ/hqdefault.jpg"
-  },
-  {
-   "id": "D6I838sUiCs",
-   "title": "Số dư lưu ký và tự giữ, khác nhau ở chỗ nào | When Lambo Vova",
-   "duration": "2:03",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=D6I838sUiCs",
-   "thumb": "https://i.ytimg.com/vi/D6I838sUiCs/hqdefault.jpg"
   }
  ]
 }
