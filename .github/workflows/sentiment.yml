@@ -87,7 +87,7 @@ jobs:
               new["us"] = {
                   "id": "us", "name": "Chứng khoán Mỹ", "score": round(p, 1), "label": label_of(p),
                   "raw": "VIX %s · phân vị %d/100 của 3 năm" % (("%.2f" % cur_close).replace(".", ","), round(p)),
-                  "asof": "đóng cửa " + d0.strftime("%d/%m/%Y"), "cadence": "cập nhật mỗi ngày",
+                  "asof": "phiên " + d0.strftime("%d/%m/%Y"), "cadence": "cập nhật mỗi ngày",
                   "source": "CBOE · chỉ số biến động VIX",
                   "url": "https://www.cboe.com/tradable_products/vix/",
                   "auto": True, "note": "Quy đổi: phân vị 3 năm của VIX, cùng thước đo với vàng và bạc."
@@ -162,7 +162,7 @@ jobs:
                       new[gid] = {
                           "id": gid, "name": name, "score": round(p, 1), "label": label_of(p),
                           "raw": "Vị thế ròng %s%% tổng hợp đồng mở · phân vị %d/100 của 3 năm" % (num(cur_val), round(p)),
-                          "asof": "số " + datetime.datetime.strptime(cur_date, "%Y-%m-%d").strftime("%d/%m/%Y"),
+                          "asof": "kỳ báo cáo " + datetime.datetime.strptime(cur_date, "%Y-%m-%d").strftime("%d/%m/%Y"),
                           "cadence": "cập nhật mỗi tuần",
                           "source": "CFTC · Commitments of Traders, " + contract,
                           "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
