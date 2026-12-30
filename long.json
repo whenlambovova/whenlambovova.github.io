@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-29T15:48:44Z",
+ "updated_at": "2026-12-30T08:01:51Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "Omf8PYxmtwM",
+   "title": "Bản tin 30/12: một chữ ký, một tài khoản | When Lambo Vova",
+   "duration": "6:14",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=Omf8PYxmtwM",
+   "thumb": "https://i.ytimg.com/vi/Omf8PYxmtwM/hqdefault.jpg"
+  },
   {
    "id": "acnvkgvjNII",
    "title": "Bản tin 29/12: Mỹ không kích Cuba | chứng Mỹ, crypto, chứng Việt | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=MdDDiQZzwCs",
    "thumb": "https://i.ytimg.com/vi/MdDDiQZzwCs/hqdefault.jpg"
-  },
-  {
-   "id": "b66Zml8iGAQ",
-   "title": "Vào lệnh to bao nhiêu là vừa? Con số quyết định bạn còn sống sau chuỗi thua | When Lambo Vova",
-   "duration": "1:52",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=b66Zml8iGAQ",
-   "thumb": "https://i.ytimg.com/vi/b66Zml8iGAQ/hqdefault.jpg"
   }
  ]
 }
