@@ -1,7 +1,7 @@
 {
- "date_short": "30/12:",
- "fng_value": 10,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 30/12 UTC",
+ "date_short": "31/12:",
+ "fng_value": 19,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 31/12 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 10/100, mức sợ hãi tột độ, số công bố ngày 30/12 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
   "Hôm nay thứ Tư 30/12. Đồng hồ chứng khoán Việt Nam tính trên giá đóng cửa HOSE. Đồng hồ vàng, bạc, dầu vẫn là kỳ báo cáo CFTC ngày 21/12, kỳ mới nhất đã công bố, kỳ tiếp theo công bố hôm nay 30/12 theo lịch của CFTC."
@@ -21,10 +21,10 @@
   {
    "id": "crypto",
    "name": "Crypto",
-   "score": 10.0,
+   "score": 19.0,
    "label": "Sợ hãi tột độ",
-   "raw": "Chỉ số gốc 10/100",
-   "asof": "30/12/2026",
+   "raw": "Chỉ số gốc 19/100",
+   "asof": "31/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -47,10 +47,10 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 19.5,
-   "label": "Sợ hãi tột độ",
-   "raw": "19,5% số mã HOSE đóng cửa trên MA20 (437 mã)",
-   "asof": "30/12/2026",
+   "score": 23.1,
+   "label": "Sợ hãi",
+   "raw": "23,1% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "asof": "31/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
    "url": "https://www.hsx.vn/",
@@ -60,10 +60,10 @@
   {
    "id": "gold",
    "name": "Vàng",
-   "score": 43.1,
-   "label": "Trung tính",
-   "raw": "Vị thế ròng 45,8% tổng hợp đồng mở · phân vị 43/100 của 3 năm",
-   "asof": "kỳ báo cáo 21/12/2026",
+   "score": 34.4,
+   "label": "Sợ hãi",
+   "raw": "Vị thế ròng 44,9% tổng hợp đồng mở · phân vị 34/100 của 3 năm",
+   "asof": "kỳ báo cáo 28/12/2026",
    "cadence": "cập nhật mỗi tuần",
    "source": "CFTC · Commitments of Traders, vàng COMEX",
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -73,10 +73,10 @@
   {
    "id": "silver",
    "name": "Bạc",
-   "score": 1.9,
+   "score": 1.2,
    "label": "Sợ hãi tột độ",
-   "raw": "Vị thế ròng 10,5% tổng hợp đồng mở · phân vị 2/100 của 3 năm",
-   "asof": "kỳ báo cáo 21/12/2026",
+   "raw": "Vị thế ròng 9,7% tổng hợp đồng mở · phân vị 1/100 của 3 năm",
+   "asof": "kỳ báo cáo 28/12/2026",
    "cadence": "cập nhật mỗi tuần",
    "source": "CFTC · Commitments of Traders, bạc COMEX",
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -86,10 +86,10 @@
   {
    "id": "oil",
    "name": "Dầu",
-   "score": 1.2,
+   "score": 0.6,
    "label": "Sợ hãi tột độ",
-   "raw": "Vị thế ròng 1,6% tổng hợp đồng mở · phân vị 1/100 của 3 năm",
-   "asof": "kỳ báo cáo 21/12/2026",
+   "raw": "Vị thế ròng 1,4% tổng hợp đồng mở · phân vị 1/100 của 3 năm",
+   "asof": "kỳ báo cáo 28/12/2026",
    "cadence": "cập nhật mỗi tuần",
    "source": "CFTC · Commitments of Traders, dầu WTI, NYMEX",
    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -97,5 +97,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-30T06:54Z"
+ "gauges_updated": "2026-12-31T02:10Z"
 }
