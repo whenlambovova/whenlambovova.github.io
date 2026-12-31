@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-30T15:14:07Z",
+ "updated_at": "2026-12-31T08:02:09Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "0ahIB1zfqqo",
+   "title": "Bản tin 31/12: 230.000 TAO bị lấy khỏi chuỗi | When Lambo Vova",
+   "duration": "7:07",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=0ahIB1zfqqo",
+   "thumb": "https://i.ytimg.com/vi/0ahIB1zfqqo/hqdefault.jpg"
+  },
   {
    "id": "Omf8PYxmtwM",
    "title": "Bản tin 30/12: một chữ ký, một tài khoản | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=E28m5XqaWv4",
    "thumb": "https://i.ytimg.com/vi/E28m5XqaWv4/hqdefault.jpg"
-  },
-  {
-   "id": "MdDDiQZzwCs",
-   "title": "Vụ trộm 6,3 tỷ đô bắt đầu từ một buổi phỏng vấn xin việc | When Lambo Vova",
-   "duration": "2:11",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=MdDDiQZzwCs",
-   "thumb": "https://i.ytimg.com/vi/MdDDiQZzwCs/hqdefault.jpg"
   }
  ]
 }
