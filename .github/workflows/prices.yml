@@ -174,4 +174,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/live.json; git add data/news.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "cap nhat gia $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 3
+          done
