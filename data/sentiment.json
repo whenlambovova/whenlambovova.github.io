@@ -1,21 +1,21 @@
 {
- "date_short": "01/01:",
+ "date_short": "01/01",
  "fng_value": 19,
  "fng_label": "Sợ hãi tột độ · số công bố ngày 01/01 UTC",
  "note": [
-  "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 19/100, mức sợ hãi tột độ, số công bố ngày 31/12 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
-  "Hôm nay thứ Năm 31/12, ngày cuối năm 2026. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất. Đồng hồ chứng khoán Mỹ đã lên phiên 30/12, VIX đóng cửa 16,82."
+  "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 19/100, mức sợ hãi tột độ, số công bố ngày 01/01 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
+  "Hôm nay thứ Sáu 1/1, ngày lễ, chứng khoán Việt Nam và Mỹ đều nghỉ. Đồng hồ chứng khoán Mỹ lấy phiên gần nhất 31/12, VIX đóng cửa 17,69. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất."
  ],
  "markets": [
-  "Chứng khoán Việt Nam: VN-Index đóng phiên 30/12 ở 1.574,46 điểm, tăng nhẹ 0,18 phần trăm. Khối ngoại mua ròng 2.368 tỷ đồng, phiên thứ ba liên tiếp mua ròng. Nguồn: Nhân Dân, HOSE.",
-  "Chứng khoán Mỹ: biên bản cuộc họp ngày 8 và 9 tháng 12 công bố ngày 30/12 cho thấy gần như tất cả quan chức Fed đều thấy còn phải nâng lãi suất, một số để ngỏ khả năng tăng mạnh hơn. Lợi suất trái phiếu Mỹ kỳ hạn 10 năm quanh 5,028 phần trăm. Nguồn: CNBC, Investing.com.",
-  "Vàng, bạc, dầu: kỳ báo cáo CFTC mới nhất là ngày 28/12. Vị thế ròng của vàng giảm còn phân vị 34,4 trên 100, bạc 1,2, dầu 0,6, tức nhà đầu tư lớn đã cắt mạnh vị thế mua. Giá dầu Brent quanh 89 USD một thùng. Nguồn: CFTC, VTC News.",
+  "Chứng khoán Việt Nam: hôm nay nghỉ lễ Tết Dương lịch. Chỉ số tự tính từ giá đóng cửa phiên 31/12 cho thấy 25,6 phần trăm số mã HOSE đóng cửa trên MA20, tức bên bán vẫn kiểm soát. Nguồn: giá đóng cửa HOSE.",
+  "Chứng khoán Mỹ: nghỉ lễ 1/1. Phiên gần nhất 31/12, VIX đóng cửa 17,69, tương đương phân vị 62 trên 100 của 3 năm, vùng tham lam. Lợi suất trái phiếu Mỹ kỳ hạn 10 năm quanh 5,028 phần trăm. Nguồn: CBOE, Investing.com.",
+  "Vàng, bạc, dầu: kỳ báo cáo CFTC mới nhất là ngày 28/12. Vị thế ròng của vàng ở phân vị 34,4 trên 100, bạc 1,2, dầu 0,6, tức nhà đầu tư lớn vẫn đứng ngoài. Nguồn: CFTC.",
   "Vĩ mô Việt Nam: kim ngạch xuất nhập khẩu tính đến 28/12 đạt 1.260 tỷ USD, tăng 37,1 phần trăm so với cùng kỳ. Nguồn: Cục Hải quan."
  ],
  "flows": [
-  "Khối ngoại trên HOSE phiên 30/12: mua ròng 2.368 tỷ đồng, phiên thứ ba liên tiếp mua ròng. Nguồn: Nhân Dân.",
+  "Khối ngoại trên HOSE: nghỉ lễ 1/1 nên không có số mới. Phiên gần nhất có số là 30/12, mua ròng 2.368 tỷ đồng, phiên thứ ba liên tiếp mua ròng. Nguồn: Nhân Dân.",
   "Dòng tiền ETF Bitcoin tại Mỹ: số mới nhất bản tin có là phiên 24/12, vào ròng 281,7 triệu USD. Nguồn: CoinXview.",
-  "Sự kiện đáng chú ý: biên bản Fed đã công bố, không có tín hiệu giảm lãi suất. Thị trường đang định giá hơn 80 phần trăm khả năng Fed tăng thêm 25 điểm cơ bản trong tháng 1/2027. Nguồn: CNBC, CME FedWatch."
+  "Sự kiện đáng chú ý: biên bản Fed công bố ngày 30/12 cho thấy gần như tất cả quan chức đều thấy còn phải nâng lãi suất. Thị trường đang định giá hơn 80 phần trăm khả năng Fed tăng thêm 25 điểm cơ bản trong tháng 1/2027. Nguồn: CNBC, CME FedWatch."
  ],
  "gauges": [
   {
