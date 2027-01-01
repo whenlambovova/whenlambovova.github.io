@@ -1,7 +1,7 @@
 {
- "date_short": "31/12:",
+ "date_short": "01/01:",
  "fng_value": 19,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 31/12 UTC",
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 01/01 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 19/100, mức sợ hãi tột độ, số công bố ngày 31/12 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
   "Hôm nay thứ Năm 31/12, ngày cuối năm 2026. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất. Đồng hồ chứng khoán Mỹ đã lên phiên 30/12, VIX đóng cửa 16,82."
@@ -24,7 +24,7 @@
    "score": 19.0,
    "label": "Sợ hãi tột độ",
    "raw": "Chỉ số gốc 19/100",
-   "asof": "31/12/2026",
+   "asof": "01/01/2027",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -34,10 +34,10 @@
   {
    "id": "us",
    "name": "Chứng khoán Mỹ",
-   "score": 51.6,
-   "label": "Trung tính",
-   "raw": "VIX 16,82 · phân vị 52/100 của 3 năm",
-   "asof": "phiên 30/12/2026",
+   "score": 62.0,
+   "label": "Tham lam",
+   "raw": "VIX 17,69 · phân vị 62/100 của 3 năm",
+   "asof": "phiên 31/12/2026",
    "cadence": "cập nhật mỗi ngày",
    "source": "CBOE · chỉ số biến động VIX",
    "url": "https://www.cboe.com/tradable_products/vix/",
@@ -47,9 +47,9 @@
   {
    "id": "vn",
    "name": "Chứng khoán Việt Nam",
-   "score": 23.3,
+   "score": 25.6,
    "label": "Sợ hãi",
-   "raw": "23,3% số mã HOSE đóng cửa trên MA20 (437 mã)",
+   "raw": "25,6% số mã HOSE đóng cửa trên MA20 (437 mã)",
    "asof": "31/12/2026",
    "cadence": "cập nhật mỗi ngày sau giờ đóng cửa",
    "source": "Tự tính từ giá đóng cửa HOSE",
@@ -97,5 +97,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."
   }
  ],
- "gauges_updated": "2026-12-31T06:57Z"
+ "gauges_updated": "2027-01-01T02:41Z"
 }
