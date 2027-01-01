@@ -1,5 +1,5 @@
 {
- "date_short": "01/01",
+ "date_short": "01/01:",
  "fng_value": 19,
  "fng_label": "Sợ hãi tột độ · số công bố ngày 01/01 UTC",
  "note": [
@@ -97,5 +97,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."
   }
  ],
- "gauges_updated": "2027-01-01T02:41Z"
+ "gauges_updated": "2027-01-01T07:21Z"
 }
