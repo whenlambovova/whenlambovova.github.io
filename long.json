@@ -1,8 +1,16 @@
 {
- "updated_at": "2026-12-31T15:20:01Z",
+ "updated_at": "2027-01-01T08:24:32Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "77VcuRuCp6Y",
+   "title": "Ví Bitcoin lâu năm tắt hẳn, và hai lời giải thích tháng 12",
+   "duration": "6:40",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=77VcuRuCp6Y",
+   "thumb": "https://i.ytimg.com/vi/77VcuRuCp6Y/hqdefault.jpg"
+  },
   {
    "id": "0ahIB1zfqqo",
    "title": "Bản tin 31/12: 230.000 TAO bị lấy khỏi chuỗi | When Lambo Vova",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=-DCfNrAZ64E",
    "thumb": "https://i.ytimg.com/vi/-DCfNrAZ64E/hqdefault.jpg"
-  },
-  {
-   "id": "E28m5XqaWv4",
-   "title": "Năm chuyện trong ba ngày và việc bạn cần làm | When Lambo Vova",
-   "duration": "2:41",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=E28m5XqaWv4",
-   "thumb": "https://i.ytimg.com/vi/E28m5XqaWv4/hqdefault.jpg"
   }
  ]
 }
