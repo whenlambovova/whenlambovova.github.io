@@ -1,8 +1,16 @@
 {
- "updated_at": "2027-01-01T15:51:55Z",
+ "updated_at": "2027-01-02T07:52:22Z",
  "source": "https://www.youtube.com/@WhenLamboVova/videos",
  "note": "Video thuong (khong phai Short) tren kenh When Lambo Vova, moi nhat truoc",
  "videos": [
+  {
+   "id": "84FSmOI0WDk",
+   "title": "Bitcoin về 47.337 đô và Relay chạy lại phần lớn",
+   "duration": "5:18",
+   "published": "",
+   "url": "https://www.youtube.com/watch?v=84FSmOI0WDk",
+   "thumb": "https://i.ytimg.com/vi/84FSmOI0WDk/hqdefault.jpg"
+  },
   {
    "id": "77VcuRuCp6Y",
    "title": "Ví Bitcoin lâu năm tắt hẳn, và hai lời giải thích tháng 12",
@@ -90,14 +98,6 @@
    "published": "",
    "url": "https://www.youtube.com/watch?v=1_SoFoCuSRw",
    "thumb": "https://i.ytimg.com/vi/1_SoFoCuSRw/hqdefault.jpg"
-  },
-  {
-   "id": "-DCfNrAZ64E",
-   "title": "Bốn chuyện trong hai ngày | và việc bạn cần làm | When Lambo Vova",
-   "duration": "2:29",
-   "published": "",
-   "url": "https://www.youtube.com/watch?v=-DCfNrAZ64E",
-   "thumb": "https://i.ytimg.com/vi/-DCfNrAZ64E/hqdefault.jpg"
   }
  ]
 }
