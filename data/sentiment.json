@@ -1,19 +1,19 @@
 {
- "date_short": "02/01:",
+ "date_short": "02/01",
  "fng_value": 12,
  "fng_label": "Sợ hãi tột độ · số công bố ngày 02/01 UTC",
  "note": [
-  "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 19/100, mức sợ hãi tột độ, số công bố ngày 01/01 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
-  "Hôm nay thứ Sáu 1/1, ngày lễ, chứng khoán Việt Nam và Mỹ đều nghỉ. Đồng hồ chứng khoán Mỹ lấy phiên gần nhất 31/12, VIX đóng cửa 17,69. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất."
+  "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 12/100, mức sợ hãi tột độ, số công bố ngày 02/01 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
+  "Hôm nay thứ Bảy 2/1, chứng khoán Việt Nam và Mỹ nghỉ cuối tuần và nghỉ lễ. Đồng hồ chứng khoán Mỹ lấy phiên gần nhất 31/12, VIX đóng cửa 17,69. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất."
  ],
  "markets": [
-  "Chứng khoán Việt Nam: hôm nay nghỉ lễ Tết Dương lịch. Chỉ số tự tính từ giá đóng cửa phiên 31/12 cho thấy 25,6 phần trăm số mã HOSE đóng cửa trên MA20, tức bên bán vẫn kiểm soát. Nguồn: giá đóng cửa HOSE.",
-  "Chứng khoán Mỹ: nghỉ lễ 1/1. Phiên gần nhất 31/12, VIX đóng cửa 17,69, tương đương phân vị 62 trên 100 của 3 năm, vùng tham lam. Lợi suất trái phiếu Mỹ kỳ hạn 10 năm quanh 5,028 phần trăm. Nguồn: CBOE, Investing.com.",
-  "Vàng, bạc, dầu: kỳ báo cáo CFTC mới nhất là ngày 28/12. Vị thế ròng của vàng ở phân vị 34,4 trên 100, bạc 1,2, dầu 0,6, tức nhà đầu tư lớn vẫn đứng ngoài. Nguồn: CFTC.",
+  "Chứng khoán Việt Nam: nghỉ cuối tuần, phiên gần nhất là 31/12 với VN-Index đóng cửa 1.579,95 điểm, tăng 0,35 phần trăm. Chỉ số tự tính từ giá đóng cửa phiên đó cho thấy 25,6 phần trăm số mã HOSE đóng cửa trên MA20. Nguồn: HOSE, ManhHung.vn.",
+  "Chứng khoán Mỹ: nghỉ lễ 1/1 và nghỉ cuối tuần. Phiên gần nhất 31/12, VIX đóng cửa 17,69, tương đương phân vị 62 trên 100 của 3 năm, vùng tham lam. Lợi suất trái phiếu Mỹ kỳ hạn 10 năm quanh 5,028 phần trăm. Nguồn: CBOE, Investing.com.",
+  "Vàng, bạc, dầu: kỳ báo cáo CFTC mới nhất là ngày 28/12. Vị thế ròng của vàng ở phân vị 34,4 trên 100, bạc 1,2, dầu 0,6, tức nhà đầu tư lớn vẫn đứng ngoài. Giá vàng thế giới quanh 3.578 USD một ounce, trong nước SJC 129,5 đến 133,5 triệu đồng một lượng. Nguồn: CFTC, Báo Tin tức.",
   "Vĩ mô Việt Nam: kim ngạch xuất nhập khẩu tính đến 28/12 đạt 1.260 tỷ USD, tăng 37,1 phần trăm so với cùng kỳ. Nguồn: Cục Hải quan."
  ],
  "flows": [
-  "Khối ngoại trên HOSE: nghỉ lễ 1/1 nên không có số mới. Phiên gần nhất có số là 30/12, mua ròng 2.368 tỷ đồng, phiên thứ ba liên tiếp mua ròng. Nguồn: Nhân Dân.",
+  "Khối ngoại trên HOSE phiên 31/12: mua ròng 315,47 tỷ đồng. Tự doanh mua ròng 378,05 tỷ đồng. Nhóm ngân hàng được khối ngoại mua ròng 220,8 tỷ. Nguồn: ManhHung.vn, HOSE.",
   "Dòng tiền ETF Bitcoin tại Mỹ: số mới nhất bản tin có là phiên 24/12, vào ròng 281,7 triệu USD. Nguồn: CoinXview.",
   "Sự kiện đáng chú ý: biên bản Fed công bố ngày 30/12 cho thấy gần như tất cả quan chức đều thấy còn phải nâng lãi suất. Thị trường đang định giá hơn 80 phần trăm khả năng Fed tăng thêm 25 điểm cơ bản trong tháng 1/2027. Nguồn: CNBC, CME FedWatch."
  ],
