@@ -1,7 +1,7 @@
 {
- "date_short": "01/01:",
- "fng_value": 19,
- "fng_label": "Sợ hãi tột độ · số công bố ngày 01/01 UTC",
+ "date_short": "02/01:",
+ "fng_value": 12,
+ "fng_label": "Sợ hãi tột độ · số công bố ngày 02/01 UTC",
  "note": [
   "Chỉ số Fear & Greed của crypto đọc từ alternative.me: 19/100, mức sợ hãi tột độ, số công bố ngày 01/01 UTC. Đây là số mới nhất, lấy từ file vừa cập nhật.",
   "Hôm nay thứ Sáu 1/1, ngày lễ, chứng khoán Việt Nam và Mỹ đều nghỉ. Đồng hồ chứng khoán Mỹ lấy phiên gần nhất 31/12, VIX đóng cửa 17,69. Đồng hồ vàng, bạc, dầu lấy kỳ báo cáo CFTC ngày 28/12, kỳ mới nhất."
@@ -21,10 +21,10 @@
   {
    "id": "crypto",
    "name": "Crypto",
-   "score": 19.0,
+   "score": 12.0,
    "label": "Sợ hãi tột độ",
-   "raw": "Chỉ số gốc 19/100",
-   "asof": "01/01/2027",
+   "raw": "Chỉ số gốc 12/100",
+   "asof": "02/01/2027",
    "cadence": "cập nhật mỗi ngày",
    "source": "Alternative.me · Fear and Greed Index",
    "url": "https://alternative.me/crypto/fear-and-greed-index/",
@@ -97,5 +97,5 @@
    "note": "Vị thế đầu cơ ròng thấp hay cao nói về vị thế của giới đầu cơ, không phải dự báo giá dầu tăng hay giảm."
   }
  ],
- "gauges_updated": "2027-01-01T07:21Z"
+ "gauges_updated": "2027-01-02T02:56Z"
 }
